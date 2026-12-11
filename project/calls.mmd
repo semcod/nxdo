@@ -3,150 +3,242 @@ flowchart LR
     subgraph examples__check_examples
         examples__check_examples__print["print"]
     end
-    subgraph nxdo__metrics
-        nxdo__metrics__complexity___iter_matched_imports["_iter_matched_imports"]
-        nxdo__metrics__complexity___build_file_metrics["_build_file_metrics"]
-        nxdo__metrics__complexity___function_has_annotations["_function_has_annotations"]
-        nxdo__metrics__complexity__collect_file_metrics["collect_file_metrics"]
-        nxdo__metrics__complexity___calculate_fan_in["_calculate_fan_in"]
-        nxdo__metrics__complexity___build_module_to_file["_build_module_to_file"]
-        nxdo__metrics__complexity___classify_line["_classify_line"]
-        nxdo__metrics__complexity___count_lines["_count_lines"]
-        nxdo__metrics__complexity___calculate_cyclomatic_complexity["_calculate_cyclomatic_complexi"]
-        nxdo__metrics__complexity___classify_import["_classify_import"]
-        nxdo__metrics__complexity___analyze_types["_analyze_types"]
-        nxdo__metrics__complexity___analyze_imports["_analyze_imports"]
-        nxdo__metrics__complexity___read_text_or_empty["_read_text_or_empty"]
-        nxdo__metrics__complexity___has_annotated_args["_has_annotated_args"]
-        nxdo__metrics__complexity___iter_imported_modules["_iter_imported_modules"]
-        nxdo__metrics__complexity___find_source_files["_find_source_files"]
-    end
     subgraph scripts__check_import_layers
+        scripts__check_import_layers___check_import["_check_import"]
+        scripts__check_import_layers___check_import_from["_check_import_from"]
+        scripts__check_import_layers___format_violation["_format_violation"]
+        scripts__check_import_layers__module_name["module_name"]
+        scripts__check_import_layers___resolve_relative_import["_resolve_relative_import"]
+        scripts__check_import_layers__check_file["check_file"]
+        scripts__check_import_layers___resolve_absolute_import["_resolve_absolute_import"]
+        scripts__check_import_layers___check_node["_check_node"]
+        scripts__check_import_layers___resolve_relative_anchor["_resolve_relative_anchor"]
         scripts__check_import_layers__main["main"]
         scripts__check_import_layers__resolve_import["resolve_import"]
-        scripts__check_import_layers__check_file["check_file"]
-        scripts__check_import_layers__module_name["module_name"]
     end
     subgraph src__nxdo
-        src__nxdo__cli__cmd_auto["cmd_auto"]
-        src__nxdo__koru_context___format_operations_for_llm["_format_operations_for_llm"]
-        src__nxdo__project_analyzer___read_file_safely["_read_file_safely"]
-        src__nxdo__metrics__hotspots___file_hotspot["_file_hotspot"]
-        src__nxdo__project_analyzer___truncate_file_content["_truncate_file_content"]
-        src__nxdo__llm_client__OpenAICompatibleLLMClient__generate_task_plan["generate_task_plan"]
-        src__nxdo__ticket_generator___remove_generated_todo_sections["_remove_generated_todo_section"]
-        src__nxdo__project_analyzer___visible_children["_visible_children"]
-        src__nxdo__metrics__coupling___score_file_pairs["_score_file_pairs"]
-        src__nxdo__project_analyzer___parse_package_json["_parse_package_json"]
-        src__nxdo__git_reader___get_git_todos["_get_git_todos"]
-        src__nxdo__project_analyzer___get_tree_symbol["_get_tree_symbol"]
-        src__nxdo__providers__openai_compat___extract_error_detail["_extract_error_detail"]
-        src__nxdo__git_reader___is_git_repo["_is_git_repo"]
-        src__nxdo__git_reader___parse_commit_metadata["_parse_commit_metadata"]
-        src__nxdo__project_analyzer___resolve_name_and_description["_resolve_name_and_description"]
-        src__nxdo__ticket_generator___build_todo_section["_build_todo_section"]
-        src__nxdo__git_reader___should_ignore_git_path["_should_ignore_git_path"]
-        src__nxdo__cli__cmd_print_prompt["cmd_print_prompt"]
-        src__nxdo__cli___generate_plan["_generate_plan"]
-        src__nxdo__providers__openai_compat___parse_tasks_from_data["_parse_tasks_from_data"]
-        src__nxdo__project_analyzer___readme_summary["_readme_summary"]
-        src__nxdo__koru_context___load_project_state["_load_project_state"]
-        src__nxdo__koru_context__build_koru_context["build_koru_context"]
-        src__nxdo__ticket_generator__export_to_planfile_yaml["export_to_planfile_yaml"]
-        src__nxdo__git_reader___get_git_commits["_get_git_commits"]
-        src__nxdo__metrics__coupling___get_commits_with_files["_get_commits_with_files"]
-        src__nxdo__project_analyzer___parse_cargo["_parse_cargo"]
-        src__nxdo__metrics__hotspots___get_file_authors["_get_file_authors"]
-        src__nxdo__metrics__hotspots__identify_bug_hotspots["identify_bug_hotspots"]
-        src__nxdo__output__render_context["render_context"]
-        src__nxdo__metrics__hotspots___resolve_target_files["_resolve_target_files"]
-        src__nxdo__cli___sync_todos_if_requested["_sync_todos_if_requested"]
-        src__nxdo__git_reader___create_commit_info["_create_commit_info"]
-        src__nxdo__output__render_plan["render_plan"]
-        src__nxdo__ticket_generator___remove_managed_todo_blocks["_remove_managed_todo_blocks"]
-        src__nxdo__metrics__hotspots___get_file_commits_with_info["_get_file_commits_with_info"]
-        src__nxdo__ticket_generator___todo_task_lines["_todo_task_lines"]
-        src__nxdo__koru_context___format_project_state_for_llm["_format_project_state_for_llm"]
-        src__nxdo__project_analyzer___parse_pyproject["_parse_pyproject"]
-        src__nxdo__metrics__hotspots__get_critical_bus_factor_files["get_critical_bus_factor_files"]
-        src__nxdo__git_reader___count_file_frequencies["_count_file_frequencies"]
-        src__nxdo__project_analyzer___push_tree_children["_push_tree_children"]
-        src__nxdo__metrics__coupling__collect_coupling_matrix["collect_coupling_matrix"]
-        src__nxdo__providers__openai_compat__OpenAICompatProvider__generate_plan["generate_plan"]
-        src__nxdo__ticket_generator___sync_todo_section["_sync_todo_section"]
-        src__nxdo__ticket_generator___ensure_planfile_installed["_ensure_planfile_installed"]
-        src__nxdo__git_reader___filter_git_paths["_filter_git_paths"]
-        src__nxdo__git_reader__read_git_context["read_git_context"]
-        src__nxdo__ticket_generator__sync_to_planfile["sync_to_planfile"]
-        src__nxdo__git_reader___parse_commits["_parse_commits"]
-        src__nxdo__git_reader___format_file_summary["_format_file_summary"]
-        src__nxdo__project_analyzer___parse_pyproject_tomllib["_parse_pyproject_tomllib"]
-        src__nxdo__cli___display_tickets["_display_tickets"]
-        src__nxdo__config__get_settings["get_settings"]
-        src__nxdo__llm_client__build_user_prompt["build_user_prompt"]
-        src__nxdo__ticket_generator___remove_legacy_generated_todo_sections["_remove_legacy_generated_todo_"]
-        src__nxdo__git_reader___run_git_command["_run_git_command"]
-        src__nxdo__providers__openai_compat___http_status_hint["_http_status_hint"]
-        src__nxdo__koru_context___load_operations["_load_operations"]
-        src__nxdo__providers__openai_compat__OpenAICompatProvider___call_api["_call_api"]
-        src__nxdo__providers__openai_compat___parse_response["_parse_response"]
-        src__nxdo__cli__cmd_plan["cmd_plan"]
-        src__nxdo__ticket_generator__task_plan_to_tickets["task_plan_to_tickets"]
-        src__nxdo__output__render_plan_json["render_plan_json"]
-        src__nxdo__ticket_generator___map_priority["_map_priority"]
-        src__nxdo__providers__openai_compat__OpenAICompatProvider____init__["__init__"]
-        src__nxdo__ticket_generator__sync_to_todo_md["sync_to_todo_md"]
-        src__nxdo__providers__openai_compat___create_task_from_dict["_create_task_from_dict"]
-        src__nxdo__metrics__hotspots___author_summary["_author_summary"]
-        src__nxdo__cli__cmd_print_context["cmd_print_context"]
-        src__nxdo__cli___render_prompt_text["_render_prompt_text"]
-        src__nxdo__project_analyzer___parse_pyproject_regex["_parse_pyproject_regex"]
-        src__nxdo__git_reader___should_include_todo_line["_should_include_todo_line"]
-        src__nxdo__llm_client__parse_task_plan_response["parse_task_plan_response"]
-        src__nxdo__providers__openai_compat___parse_json_response["_parse_json_response"]
-        src__nxdo__git_reader___create_empty_context["_create_empty_context"]
-        src__nxdo__metrics__coupling___filtered_commit_files["_filtered_commit_files"]
-        src__nxdo__providers__openai_compat__OpenAICompatProvider___http_error["_http_error"]
-        src__nxdo__project_analyzer___collect_file_contents["_collect_file_contents"]
         src__nxdo__output___resolve_console["_resolve_console"]
-        src__nxdo__providers__openai_compat___strip_markdown_fences["_strip_markdown_fences"]
-        src__nxdo__ticket_generator___resolve_todo_path["_resolve_todo_path"]
+        src__nxdo__metrics__hotspots___get_file_authors["_get_file_authors"]
         src__nxdo__project_analyzer___should_ignore_entry["_should_ignore_entry"]
-        src__nxdo__providers__openai_compat__OpenAICompatProvider___build_system_prompt["_build_system_prompt"]
-        src__nxdo__providers__openai_compat___extract_content["_extract_content"]
-        src__nxdo__cli___get_priority_emoji["_get_priority_emoji"]
-        src__nxdo__cli__cmd_metrics["cmd_metrics"]
-        src__nxdo__project_analyzer___build_tree["_build_tree"]
+        src__nxdo__project_analyzer___walk_stack["_walk_stack"]
+        src__nxdo__project_analyzer___format_tree_node["_format_tree_node"]
+        src__nxdo__config__get_settings["get_settings"]
+        src__nxdo__ticket_generator___remove_generated_todo_sections["_remove_generated_todo_section"]
+        src__nxdo__git_reader___run_git_command["_run_git_command"]
+        src__nxdo__git_reader___parse_commits["_parse_commits"]
+        src__nxdo__project_analyzer___collect_file_contents["_collect_file_contents"]
+        src__nxdo__autoupdate___spawn_background_upgrade["_spawn_background_upgrade"]
+        src__nxdo__cli__cmd_auto["cmd_auto"]
+        src__nxdo__autoupdate___is_disabled["_is_disabled"]
+        src__nxdo__metrics__hotspots___add_commit_churn["_add_commit_churn"]
+        src__nxdo__metrics__complexity___classify_line["_classify_line"]
+        src__nxdo__metrics__hotspots___parse_commit_header["_parse_commit_header"]
+        src__nxdo__metrics__hotspots___parse_commit_log["_parse_commit_log"]
+        src__nxdo__project_analyzer___record_file_language["_record_file_language"]
+        src__nxdo__cli___display_tickets["_display_tickets"]
+        src__nxdo__autoupdate__check_for_updates["check_for_updates"]
+        src__nxdo__cli___print_coupling_report["_print_coupling_report"]
         src__nxdo__git_reader___run["_run"]
+        src__nxdo__providers__openai_compat___extract_content["_extract_content"]
+        src__nxdo__providers__openai_compat___create_task_from_dict["_create_task_from_dict"]
+        src__nxdo__ticket_generator___apply_planfile_sync["_apply_planfile_sync"]
+        src__nxdo__providers__openai_compat___extract_error_detail["_extract_error_detail"]
+        src__nxdo__metrics__complexity___iter_imported_modules["_iter_imported_modules"]
+        src__nxdo__metrics__coupling___parse_commit_files["_parse_commit_files"]
+        src__nxdo__ticket_generator___sync_planfile_markdown["_sync_planfile_markdown"]
+        src__nxdo__project_analyzer___extract_cargo_metadata["_extract_cargo_metadata"]
         src__nxdo__metrics__hotspots__calculate_bus_factor["calculate_bus_factor"]
-        src__nxdo__project_analyzer___check_pattern_match["_check_pattern_match"]
-        src__nxdo__koru_context__get_koru_system_prompt_extension["get_koru_system_prompt_extensi"]
-        src__nxdo__git_reader___finalize_commit["_finalize_commit"]
+        src__nxdo__metrics__hotspots___resolve_target_files["_resolve_target_files"]
+        src__nxdo__project_analyzer___detect_manifest_stack["_detect_manifest_stack"]
+        src__nxdo__output__render_plan["render_plan"]
+        src__nxdo__providers__openai_compat___parse_tasks_from_data["_parse_tasks_from_data"]
+        src__nxdo__ticket_generator__sync_to_todo_md["sync_to_todo_md"]
+        src__nxdo__providers__openai_compat__OpenAICompatProvider___call_api["_call_api"]
+        src__nxdo__cli___print_auto_health_report["_print_auto_health_report"]
+        src__nxdo__project_analyzer___parse_pyproject_tomllib["_parse_pyproject_tomllib"]
+        src__nxdo__project_analyzer___visible_children["_visible_children"]
+        src__nxdo__koru_context___format_operation_entry["_format_operation_entry"]
         src__nxdo__project_analyzer___detect_stack["_detect_stack"]
-        src__nxdo__cli___export_yaml_if_requested["_export_yaml_if_requested"]
+        src__nxdo__git_reader___count_file_frequencies["_count_file_frequencies"]
         src__nxdo__planner__generate_next_tasks["generate_next_tasks"]
         src__nxdo__git_reader___get_file_frequency["_get_file_frequency"]
+        src__nxdo__cli___parse_legacy_args["_parse_legacy_args"]
+        src__nxdo__koru_context___format_project_state_for_llm["_format_project_state_for_llm"]
+        src__nxdo__koru_context___format_operations_for_llm["_format_operations_for_llm"]
+        src__nxdo__cli__main["main"]
+        src__nxdo__koru_context___load_operations["_load_operations"]
+        src__nxdo__metrics__coupling___score_file_pairs["_score_file_pairs"]
+        src__nxdo__ticket_generator___report_planfile_sync["_report_planfile_sync"]
+        src__nxdo__metrics__complexity___analyze_imports["_analyze_imports"]
+        src__nxdo__git_reader___get_git_commits["_get_git_commits"]
+        src__nxdo__metrics__coupling__collect_coupling_matrix["collect_coupling_matrix"]
+        src__nxdo__metrics__complexity___classify_import["_classify_import"]
+        src__nxdo__metrics__complexity___find_source_files["_find_source_files"]
+        src__nxdo__project_analyzer___collect_tree_lines["_collect_tree_lines"]
+        src__nxdo__git_reader___parse_commit_metadata["_parse_commit_metadata"]
+        src__nxdo__cli___export_yaml_if_requested["_export_yaml_if_requested"]
+        src__nxdo__output___add_task_columns["_add_task_columns"]
+        src__nxdo__metrics__complexity___calculate_cyclomatic_complexity["_calculate_cyclomatic_complexi"]
+        src__nxdo__providers__openai_compat___http_status_hint["_http_status_hint"]
+        src__nxdo__koru_context___load_doctor_status["_load_doctor_status"]
+        src__nxdo__cli__app_entry["app_entry"]
+        src__nxdo__ticket_generator___consume_legacy_line["_consume_legacy_line"]
+        src__nxdo__metrics__hotspots___build_hotspot_metrics["_build_hotspot_metrics"]
+        src__nxdo__cli___get_priority_emoji["_get_priority_emoji"]
+        src__nxdo__providers__openai_compat___parse_response["_parse_response"]
+        src__nxdo__cli___generate_and_sync_auto_tickets["_generate_and_sync_auto_ticket"]
+        src__nxdo__providers__openai_compat__OpenAICompatProvider____init__["__init__"]
+        src__nxdo__ticket_generator___ensure_planfile_installed["_ensure_planfile_installed"]
+        src__nxdo__project_analyzer___extract_package_json_metadata["_extract_package_json_metadata"]
+        src__nxdo__project_analyzer___find_readme_description["_find_readme_description"]
+        src__nxdo__ticket_generator___sync_todo_section["_sync_todo_section"]
+        src__nxdo__git_reader___get_git_todos["_get_git_todos"]
+        src__nxdo__cli___print_complexity_report["_print_complexity_report"]
+        src__nxdo__ticket_generator___map_priority["_map_priority"]
+        src__nxdo__ticket_generator___prepare_planfile_components["_prepare_planfile_components"]
+        src__nxdo__project_analyzer___parse_cargo["_parse_cargo"]
+        src__nxdo__ticket_generator___resolve_todo_path["_resolve_todo_path"]
+        src__nxdo__cli___generate_plan["_generate_plan"]
+        src__nxdo__git_reader___create_commit_info["_create_commit_info"]
+        src__nxdo__git_reader___finalize_commit["_finalize_commit"]
+        src__nxdo__koru_context___group_operations_by_domain["_group_operations_by_domain"]
+        src__nxdo__koru_context___format_ticket_line["_format_ticket_line"]
+        src__nxdo__metrics__hotspots___author_summary["_author_summary"]
+        src__nxdo__koru_context___format_ticket_lines["_format_ticket_lines"]
+        src__nxdo__cli___collect_context_texts["_collect_context_texts"]
+        src__nxdo__metrics__complexity___function_has_annotations["_function_has_annotations"]
+        src__nxdo__providers__openai_compat__OpenAICompatProvider___build_system_prompt["_build_system_prompt"]
+        src__nxdo__autoupdate___get_cache_dir["_get_cache_dir"]
+        src__nxdo__ticket_generator___build_planfile_ticket["_build_planfile_ticket"]
+        src__nxdo__ticket_generator__export_to_planfile_yaml["export_to_planfile_yaml"]
+        src__nxdo__llm_client__parse_task_plan_response["parse_task_plan_response"]
+        src__nxdo__metrics__hotspots___fetch_file_commit_log["_fetch_file_commit_log"]
+        src__nxdo__metrics__complexity___has_annotated_args["_has_annotated_args"]
+        src__nxdo__project_analyzer___entry_lines["_entry_lines"]
+        src__nxdo__metrics__hotspots___numstat_churn["_numstat_churn"]
+        src__nxdo__git_reader___should_include_todo_line["_should_include_todo_line"]
+        src__nxdo__metrics__coupling___get_commits_with_files["_get_commits_with_files"]
+        src__nxdo__output__render_context["render_context"]
+        src__nxdo__ticket_generator__sync_to_planfile["sync_to_planfile"]
+        src__nxdo__metrics__hotspots___file_hotspot["_file_hotspot"]
+        src__nxdo__koru_context___load_project_state["_load_project_state"]
+        src__nxdo__metrics__hotspots___get_file_commits_with_info["_get_file_commits_with_info"]
+        src__nxdo__cli___emit_generated_tickets["_emit_generated_tickets"]
+        src__nxdo__metrics__complexity___iter_matched_imports["_iter_matched_imports"]
+        src__nxdo__ticket_generator__task_plan_to_tickets["task_plan_to_tickets"]
+        src__nxdo__project_analyzer___readme_summary["_readme_summary"]
+        src__nxdo__project_analyzer___extract_manifest_metadata["_extract_manifest_metadata"]
+        src__nxdo__autoupdate___spawn_detached_check["_spawn_detached_check"]
+        src__nxdo__cli__cmd_print_context["cmd_print_context"]
+        src__nxdo__llm_client__OpenAICompatibleLLMClient__generate_task_plan["generate_task_plan"]
+        src__nxdo__metrics__complexity___calculate_fan_in["_calculate_fan_in"]
         src__nxdo__cli___sync_planfile_if_requested["_sync_planfile_if_requested"]
-        src__nxdo__project_analyzer__analyze_project["analyze_project"]
+        src__nxdo__metrics__complexity__collect_file_metrics["collect_file_metrics"]
+        src__nxdo__cli___print_hotspot_report["_print_hotspot_report"]
+        src__nxdo__output__render_plan_json["render_plan_json"]
+        src__nxdo__cli___print_legacy_prompt["_print_legacy_prompt"]
+        src__nxdo__autoupdate___handle_available_update["_handle_available_update"]
+        src__nxdo__project_analyzer___parse_package_json["_parse_package_json"]
+        src__nxdo__project_analyzer___parse_pyproject["_parse_pyproject"]
+        src__nxdo__autoupdate___read_cached_check["_read_cached_check"]
+        src__nxdo__git_reader___create_empty_context["_create_empty_context"]
+        src__nxdo__cli__cmd_plan["cmd_plan"]
+        src__nxdo__cli___display_context["_display_context"]
         src__nxdo__metrics__hotspots___get_bug_fix_commits["_get_bug_fix_commits"]
+        src__nxdo__project_analyzer___resolve_name_and_description["_resolve_name_and_description"]
+        src__nxdo__ticket_generator___remove_managed_todo_blocks["_remove_managed_todo_blocks"]
+        src__nxdo__autoupdate___check_and_notify["_check_and_notify"]
+        src__nxdo__ticket_generator___is_legacy_nxdo_heading["_is_legacy_nxdo_heading"]
+        src__nxdo__autoupdate___is_newer["_is_newer"]
+        src__nxdo__metrics__coupling___collect_component["_collect_component"]
+        src__nxdo__ticket_generator___store_task_tickets["_store_task_tickets"]
+        src__nxdo__providers__openai_compat___parse_json_response["_parse_json_response"]
+        src__nxdo__metrics__complexity___build_module_to_file["_build_module_to_file"]
+        src__nxdo__koru_context___load_open_tickets["_load_open_tickets"]
+        src__nxdo__cli___print_bus_factor_report["_print_bus_factor_report"]
+        src__nxdo__planner___koru_schema_text["_koru_schema_text"]
+        src__nxdo__koru_context__get_koru_system_prompt_extension["get_koru_system_prompt_extensi"]
+        src__nxdo__project_analyzer___build_tree["_build_tree"]
+        src__nxdo__metrics__complexity___analyze_types["_analyze_types"]
+        src__nxdo__git_reader___should_ignore_git_path["_should_ignore_git_path"]
+        src__nxdo__autoupdate___get_current_version["_get_current_version"]
+        src__nxdo__metrics__coupling__get_coupling_clusters["get_coupling_clusters"]
+        src__nxdo__project_analyzer___extract_pyproject_metadata["_extract_pyproject_metadata"]
+        src__nxdo__git_reader__read_git_context["read_git_context"]
+        src__nxdo__git_reader___format_file_summary["_format_file_summary"]
+        src__nxdo__metrics__hotspots__identify_bug_hotspots["identify_bug_hotspots"]
+        src__nxdo__cli___render_prompt_text["_render_prompt_text"]
+        src__nxdo__ticket_generator___remove_legacy_generated_todo_sections["_remove_legacy_generated_todo_"]
+        src__nxdo__metrics__coupling___filtered_commit_files["_filtered_commit_files"]
+        src__nxdo__metrics__complexity___read_text_or_empty["_read_text_or_empty"]
+        src__nxdo__metrics__complexity___build_file_metrics["_build_file_metrics"]
+        src__nxdo__metrics__hotspots__get_critical_bus_factor_files["get_critical_bus_factor_files"]
+        src__nxdo__ticket_generator___import_planfile_components["_import_planfile_components"]
+        src__nxdo__cli__cmd_metrics["cmd_metrics"]
+        src__nxdo__koru_context__build_koru_context["build_koru_context"]
+        src__nxdo__providers__openai_compat___strip_markdown_fences["_strip_markdown_fences"]
+        src__nxdo__cli__cmd_print_prompt["cmd_print_prompt"]
+        src__nxdo__git_reader___filter_git_paths["_filter_git_paths"]
+        src__nxdo__providers__openai_compat__OpenAICompatProvider__generate_plan["generate_plan"]
+        src__nxdo__providers__openai_compat__OpenAICompatProvider___http_error["_http_error"]
+        src__nxdo__ticket_generator___is_next_section_heading["_is_next_section_heading"]
+        src__nxdo__ticket_generator___todo_task_lines["_todo_task_lines"]
+        src__nxdo__cli___sync_todos_if_requested["_sync_todos_if_requested"]
+        src__nxdo__llm_client__build_user_prompt["build_user_prompt"]
+        src__nxdo__project_analyzer___read_file_content["_read_file_content"]
+        src__nxdo__metrics__hotspots___has_hotspot_risk["_has_hotspot_risk"]
+        src__nxdo__metrics__complexity___count_lines["_count_lines"]
+        src__nxdo__ticket_generator___build_todo_section["_build_todo_section"]
+        src__nxdo__git_reader___is_git_repo["_is_git_repo"]
+        src__nxdo__project_analyzer__analyze_project["analyze_project"]
     end
     src__nxdo__cli___generate_plan --> src__nxdo__planner__generate_next_tasks
+    src__nxdo__cli___collect_context_texts --> src__nxdo__project_analyzer__analyze_project
+    src__nxdo__cli___collect_context_texts --> src__nxdo__git_reader__read_git_context
     src__nxdo__cli___render_prompt_text --> src__nxdo__project_analyzer__analyze_project
     src__nxdo__cli___render_prompt_text --> src__nxdo__git_reader__read_git_context
     src__nxdo__cli___render_prompt_text --> src__nxdo__llm_client__build_user_prompt
     src__nxdo__cli__cmd_plan --> src__nxdo__cli___generate_plan
     src__nxdo__cli__cmd_plan --> src__nxdo__output__render_plan_json
-    src__nxdo__cli__cmd_print_context --> src__nxdo__project_analyzer__analyze_project
-    src__nxdo__cli__cmd_print_context --> src__nxdo__git_reader__read_git_context
+    src__nxdo__cli___display_context --> examples__check_examples__print
+    src__nxdo__cli___display_context --> src__nxdo__output__render_context
+    src__nxdo__cli__cmd_print_context --> src__nxdo__cli___collect_context_texts
+    src__nxdo__cli__cmd_print_context --> src__nxdo__cli___display_context
     src__nxdo__cli__cmd_print_prompt --> examples__check_examples__print
     src__nxdo__cli__cmd_print_prompt --> src__nxdo__cli___render_prompt_text
     src__nxdo__cli___sync_todos_if_requested --> src__nxdo__ticket_generator__sync_to_todo_md
     src__nxdo__cli___sync_planfile_if_requested --> src__nxdo__ticket_generator__sync_to_planfile
     src__nxdo__cli___export_yaml_if_requested --> src__nxdo__ticket_generator__export_to_planfile_yaml
     src__nxdo__cli___display_tickets --> src__nxdo__cli___get_priority_emoji
-    src__nxdo__cli__cmd_metrics --> nxdo__metrics__complexity__collect_file_metrics
-    src__nxdo__cli__cmd_auto --> src__nxdo__metrics__hotspots__identify_bug_hotspots
-    src__nxdo__cli__cmd_auto --> nxdo__metrics__complexity__collect_file_metrics
+    src__nxdo__cli___emit_generated_tickets --> src__nxdo__cli___sync_todos_if_requested
+    src__nxdo__cli___emit_generated_tickets --> src__nxdo__cli___sync_planfile_if_requested
+    src__nxdo__cli___emit_generated_tickets --> src__nxdo__cli___export_yaml_if_requested
+    src__nxdo__cli___emit_generated_tickets --> src__nxdo__cli___display_tickets
+    src__nxdo__cli___print_complexity_report --> src__nxdo__metrics__complexity__collect_file_metrics
+    src__nxdo__cli___print_coupling_report --> src__nxdo__metrics__coupling__collect_coupling_matrix
+    src__nxdo__cli___print_coupling_report --> src__nxdo__metrics__coupling__get_coupling_clusters
+    src__nxdo__cli___print_hotspot_report --> src__nxdo__metrics__hotspots__identify_bug_hotspots
+    src__nxdo__cli___print_bus_factor_report --> src__nxdo__metrics__hotspots__calculate_bus_factor
+    src__nxdo__cli__cmd_metrics --> src__nxdo__cli___print_complexity_report
+    src__nxdo__cli__cmd_metrics --> src__nxdo__cli___print_coupling_report
+    src__nxdo__cli__cmd_metrics --> src__nxdo__cli___print_hotspot_report
+    src__nxdo__cli__cmd_metrics --> src__nxdo__cli___print_bus_factor_report
+    src__nxdo__cli___print_auto_health_report --> src__nxdo__metrics__hotspots__identify_bug_hotspots
+    src__nxdo__cli___print_auto_health_report --> src__nxdo__metrics__complexity__collect_file_metrics
+    src__nxdo__cli___generate_and_sync_auto_tickets --> src__nxdo__cli___generate_plan
+    src__nxdo__cli___generate_and_sync_auto_tickets --> src__nxdo__ticket_generator__task_plan_to_tickets
+    src__nxdo__cli___generate_and_sync_auto_tickets --> src__nxdo__cli___sync_planfile_if_requested
+    src__nxdo__cli___generate_and_sync_auto_tickets --> src__nxdo__config__get_settings
+    src__nxdo__cli__cmd_auto --> src__nxdo__cli___print_auto_health_report
+    src__nxdo__cli__cmd_auto --> src__nxdo__cli___generate_and_sync_auto_tickets
+    src__nxdo__cli__app_entry --> src__nxdo__autoupdate__check_for_updates
+    src__nxdo__cli___print_legacy_prompt --> examples__check_examples__print
+    src__nxdo__cli___print_legacy_prompt --> src__nxdo__cli___render_prompt_text
+    src__nxdo__cli__main --> src__nxdo__cli___parse_legacy_args
+    src__nxdo__cli__main --> src__nxdo__cli___print_legacy_prompt
+    src__nxdo__cli__main --> src__nxdo__cli___generate_plan
+    src__nxdo__cli__main --> examples__check_examples__print
+    src__nxdo__cli__main --> src__nxdo__config__get_settings
     src__nxdo__git_reader___is_git_repo --> src__nxdo__git_reader___run
     src__nxdo__git_reader___run_git_command --> src__nxdo__git_reader___run
     src__nxdo__git_reader___get_git_commits --> src__nxdo__git_reader___run
@@ -170,15 +262,42 @@ flowchart LR
     src__nxdo__git_reader___filter_git_paths --> src__nxdo__git_reader___should_ignore_git_path
     src__nxdo__git_reader___should_include_todo_line --> src__nxdo__git_reader___should_ignore_git_path
     src__nxdo__output__render_plan --> src__nxdo__output___resolve_console
+    src__nxdo__output__render_plan --> src__nxdo__output___add_task_columns
     src__nxdo__output__render_plan_json --> src__nxdo__output___resolve_console
     src__nxdo__output__render_context --> src__nxdo__output___resolve_console
+    src__nxdo__autoupdate___handle_available_update --> src__nxdo__autoupdate___is_newer
+    src__nxdo__autoupdate___handle_available_update --> src__nxdo__autoupdate___spawn_background_upgrade
+    src__nxdo__autoupdate___check_and_notify --> src__nxdo__autoupdate___read_cached_check
+    src__nxdo__autoupdate___check_and_notify --> src__nxdo__autoupdate___spawn_detached_check
+    src__nxdo__autoupdate___check_and_notify --> src__nxdo__autoupdate___handle_available_update
+    src__nxdo__autoupdate__check_for_updates --> src__nxdo__autoupdate___is_disabled
+    src__nxdo__autoupdate__check_for_updates --> src__nxdo__autoupdate___get_current_version
+    src__nxdo__autoupdate__check_for_updates --> src__nxdo__autoupdate___check_and_notify
+    src__nxdo__autoupdate__check_for_updates --> src__nxdo__autoupdate___get_cache_dir
     src__nxdo__planner__generate_next_tasks --> src__nxdo__project_analyzer__analyze_project
     src__nxdo__planner__generate_next_tasks --> src__nxdo__git_reader__read_git_context
+    src__nxdo__planner__generate_next_tasks --> src__nxdo__planner___koru_schema_text
     src__nxdo__planner__generate_next_tasks --> src__nxdo__llm_client__build_user_prompt
     src__nxdo__planner__generate_next_tasks --> src__nxdo__config__get_settings
-    src__nxdo__planner__generate_next_tasks --> src__nxdo__koru_context__build_koru_context
+    src__nxdo__planner___koru_schema_text --> src__nxdo__koru_context__build_koru_context
+    src__nxdo__providers__openai_compat__OpenAICompatProvider____init__ --> src__nxdo__config__get_settings
+    src__nxdo__providers__openai_compat__OpenAICompatProvider__generate_plan --> src__nxdo__providers__openai_compat___parse_response
+    src__nxdo__providers__openai_compat__OpenAICompatProvider___call_api --> src__nxdo__providers__openai_compat___extract_content
+    src__nxdo__providers__openai_compat__OpenAICompatProvider___build_system_prompt --> src__nxdo__koru_context__get_koru_system_prompt_extension
+    src__nxdo__providers__openai_compat__OpenAICompatProvider___http_error --> src__nxdo__providers__openai_compat___extract_error_detail
+    src__nxdo__providers__openai_compat__OpenAICompatProvider___http_error --> src__nxdo__providers__openai_compat___http_status_hint
+    src__nxdo__providers__openai_compat___parse_tasks_from_data --> src__nxdo__providers__openai_compat___create_task_from_dict
+    src__nxdo__providers__openai_compat___parse_response --> src__nxdo__providers__openai_compat___strip_markdown_fences
+    src__nxdo__providers__openai_compat___parse_response --> src__nxdo__providers__openai_compat___parse_json_response
+    src__nxdo__providers__openai_compat___parse_response --> src__nxdo__providers__openai_compat___parse_tasks_from_data
     src__nxdo__llm_client__parse_task_plan_response --> src__nxdo__providers__openai_compat___parse_response
     src__nxdo__llm_client__OpenAICompatibleLLMClient__generate_task_plan --> src__nxdo__llm_client__build_user_prompt
+    src__nxdo__koru_context___load_project_state --> src__nxdo__koru_context___load_open_tickets
+    src__nxdo__koru_context___load_project_state --> src__nxdo__koru_context___load_doctor_status
+    src__nxdo__koru_context___format_operations_for_llm --> src__nxdo__koru_context___group_operations_by_domain
+    src__nxdo__koru_context___format_operations_for_llm --> src__nxdo__koru_context___format_operation_entry
+    src__nxdo__koru_context___format_ticket_lines --> src__nxdo__koru_context___format_ticket_line
+    src__nxdo__koru_context___format_project_state_for_llm --> src__nxdo__koru_context___format_ticket_lines
     src__nxdo__koru_context__build_koru_context --> src__nxdo__koru_context___load_operations
     src__nxdo__koru_context__build_koru_context --> src__nxdo__koru_context___format_operations_for_llm
     src__nxdo__koru_context__build_koru_context --> src__nxdo__koru_context___format_project_state_for_llm
@@ -192,65 +311,90 @@ flowchart LR
     src__nxdo__ticket_generator___sync_todo_section --> src__nxdo__ticket_generator___remove_generated_todo_sections
     src__nxdo__ticket_generator___remove_generated_todo_sections --> src__nxdo__ticket_generator___remove_managed_todo_blocks
     src__nxdo__ticket_generator___remove_generated_todo_sections --> src__nxdo__ticket_generator___remove_legacy_generated_todo_sections
-    src__nxdo__ticket_generator__sync_to_planfile --> src__nxdo__ticket_generator___ensure_planfile_installed
-    src__nxdo__ticket_generator__sync_to_planfile --> src__nxdo__ticket_generator___map_priority
+    src__nxdo__ticket_generator___is_next_section_heading --> src__nxdo__ticket_generator___is_legacy_nxdo_heading
+    src__nxdo__ticket_generator___consume_legacy_line --> src__nxdo__ticket_generator___is_legacy_nxdo_heading
+    src__nxdo__ticket_generator___consume_legacy_line --> src__nxdo__ticket_generator___is_next_section_heading
+    src__nxdo__ticket_generator___remove_legacy_generated_todo_sections --> src__nxdo__ticket_generator___consume_legacy_line
+    src__nxdo__ticket_generator___build_planfile_ticket --> src__nxdo__ticket_generator___map_priority
+    src__nxdo__ticket_generator___store_task_tickets --> src__nxdo__ticket_generator___build_planfile_ticket
+    src__nxdo__ticket_generator___prepare_planfile_components --> src__nxdo__ticket_generator___import_planfile_components
+    src__nxdo__ticket_generator___prepare_planfile_components --> src__nxdo__ticket_generator___ensure_planfile_installed
+    src__nxdo__ticket_generator___apply_planfile_sync --> src__nxdo__ticket_generator___store_task_tickets
+    src__nxdo__ticket_generator___apply_planfile_sync --> src__nxdo__ticket_generator___sync_planfile_markdown
+    src__nxdo__ticket_generator___apply_planfile_sync --> src__nxdo__ticket_generator___report_planfile_sync
+    src__nxdo__ticket_generator__sync_to_planfile --> src__nxdo__ticket_generator___prepare_planfile_components
+    src__nxdo__ticket_generator__sync_to_planfile --> src__nxdo__ticket_generator___apply_planfile_sync
     src__nxdo__ticket_generator__export_to_planfile_yaml --> src__nxdo__ticket_generator___map_priority
-    src__nxdo__project_analyzer___collect_file_contents --> src__nxdo__project_analyzer___read_file_safely
-    src__nxdo__project_analyzer___collect_file_contents --> src__nxdo__project_analyzer___truncate_file_content
-    src__nxdo__project_analyzer___resolve_name_and_description --> src__nxdo__project_analyzer___parse_pyproject
-    src__nxdo__project_analyzer___resolve_name_and_description --> src__nxdo__project_analyzer___parse_package_json
-    src__nxdo__project_analyzer___resolve_name_and_description --> src__nxdo__project_analyzer___parse_cargo
-    src__nxdo__project_analyzer___resolve_name_and_description --> src__nxdo__project_analyzer___readme_summary
-    src__nxdo__project_analyzer__analyze_project --> src__nxdo__project_analyzer___collect_file_contents
-    src__nxdo__project_analyzer__analyze_project --> src__nxdo__project_analyzer___detect_stack
-    src__nxdo__project_analyzer__analyze_project --> src__nxdo__project_analyzer___resolve_name_and_description
-    src__nxdo__project_analyzer__analyze_project --> src__nxdo__project_analyzer___build_tree
-    src__nxdo__project_analyzer___detect_stack --> src__nxdo__project_analyzer___check_pattern_match
-    src__nxdo__project_analyzer___parse_pyproject --> src__nxdo__project_analyzer___parse_pyproject_tomllib
-    src__nxdo__project_analyzer___parse_pyproject --> src__nxdo__project_analyzer___parse_pyproject_regex
-    src__nxdo__project_analyzer___visible_children --> src__nxdo__project_analyzer___should_ignore_entry
-    src__nxdo__project_analyzer___push_tree_children --> src__nxdo__project_analyzer___visible_children
-    src__nxdo__project_analyzer___push_tree_children --> src__nxdo__project_analyzer___get_tree_symbol
-    src__nxdo__project_analyzer___build_tree --> src__nxdo__project_analyzer___push_tree_children
-    src__nxdo__providers__openai_compat__OpenAICompatProvider____init__ --> src__nxdo__config__get_settings
-    src__nxdo__providers__openai_compat__OpenAICompatProvider__generate_plan --> src__nxdo__providers__openai_compat___parse_response
-    src__nxdo__providers__openai_compat__OpenAICompatProvider___call_api --> src__nxdo__providers__openai_compat___extract_content
-    src__nxdo__providers__openai_compat__OpenAICompatProvider___build_system_prompt --> src__nxdo__koru_context__get_koru_system_prompt_extension
-    src__nxdo__providers__openai_compat__OpenAICompatProvider___http_error --> src__nxdo__providers__openai_compat___extract_error_detail
-    src__nxdo__providers__openai_compat__OpenAICompatProvider___http_error --> src__nxdo__providers__openai_compat___http_status_hint
-    src__nxdo__providers__openai_compat___parse_tasks_from_data --> src__nxdo__providers__openai_compat___create_task_from_dict
-    src__nxdo__providers__openai_compat___parse_response --> src__nxdo__providers__openai_compat___strip_markdown_fences
-    src__nxdo__providers__openai_compat___parse_response --> src__nxdo__providers__openai_compat___parse_json_response
-    src__nxdo__providers__openai_compat___parse_response --> src__nxdo__providers__openai_compat___parse_tasks_from_data
-    nxdo__metrics__complexity___count_lines --> nxdo__metrics__complexity___classify_line
-    nxdo__metrics__complexity___analyze_imports --> nxdo__metrics__complexity___iter_imported_modules
-    nxdo__metrics__complexity___analyze_imports --> nxdo__metrics__complexity___classify_import
-    nxdo__metrics__complexity___function_has_annotations --> nxdo__metrics__complexity___has_annotated_args
-    nxdo__metrics__complexity___analyze_types --> nxdo__metrics__complexity___function_has_annotations
-    nxdo__metrics__complexity___calculate_fan_in --> nxdo__metrics__complexity___build_module_to_file
-    nxdo__metrics__complexity___calculate_fan_in --> nxdo__metrics__complexity___read_text_or_empty
-    nxdo__metrics__complexity___calculate_fan_in --> nxdo__metrics__complexity___iter_matched_imports
-    nxdo__metrics__complexity___build_file_metrics --> nxdo__metrics__complexity___count_lines
-    nxdo__metrics__complexity___build_file_metrics --> nxdo__metrics__complexity___analyze_imports
-    nxdo__metrics__complexity___build_file_metrics --> nxdo__metrics__complexity___analyze_types
-    nxdo__metrics__complexity___build_file_metrics --> nxdo__metrics__complexity___calculate_cyclomatic_complexity
-    nxdo__metrics__complexity__collect_file_metrics --> nxdo__metrics__complexity___find_source_files
-    nxdo__metrics__complexity__collect_file_metrics --> nxdo__metrics__complexity___calculate_fan_in
-    nxdo__metrics__complexity__collect_file_metrics --> nxdo__metrics__complexity___build_file_metrics
+    src__nxdo__metrics__complexity___count_lines --> src__nxdo__metrics__complexity___classify_line
+    src__nxdo__metrics__complexity___analyze_imports --> src__nxdo__metrics__complexity___iter_imported_modules
+    src__nxdo__metrics__complexity___analyze_imports --> src__nxdo__metrics__complexity___classify_import
+    src__nxdo__metrics__complexity___function_has_annotations --> src__nxdo__metrics__complexity___has_annotated_args
+    src__nxdo__metrics__complexity___analyze_types --> src__nxdo__metrics__complexity___function_has_annotations
+    src__nxdo__metrics__complexity___calculate_fan_in --> src__nxdo__metrics__complexity___build_module_to_file
+    src__nxdo__metrics__complexity___calculate_fan_in --> src__nxdo__metrics__complexity___read_text_or_empty
+    src__nxdo__metrics__complexity___calculate_fan_in --> src__nxdo__metrics__complexity___iter_matched_imports
+    src__nxdo__metrics__complexity___build_file_metrics --> src__nxdo__metrics__complexity___count_lines
+    src__nxdo__metrics__complexity___build_file_metrics --> src__nxdo__metrics__complexity___analyze_imports
+    src__nxdo__metrics__complexity___build_file_metrics --> src__nxdo__metrics__complexity___analyze_types
+    src__nxdo__metrics__complexity___build_file_metrics --> src__nxdo__metrics__complexity___calculate_cyclomatic_complexity
+    src__nxdo__metrics__complexity__collect_file_metrics --> src__nxdo__metrics__complexity___find_source_files
+    src__nxdo__metrics__complexity__collect_file_metrics --> src__nxdo__metrics__complexity___calculate_fan_in
+    src__nxdo__metrics__complexity__collect_file_metrics --> src__nxdo__metrics__complexity___build_file_metrics
+    src__nxdo__metrics__hotspots___get_file_commits_with_info --> src__nxdo__metrics__hotspots___fetch_file_commit_log
+    src__nxdo__metrics__hotspots___get_file_commits_with_info --> src__nxdo__metrics__hotspots___parse_commit_log
+    src__nxdo__metrics__hotspots___parse_commit_log --> src__nxdo__metrics__hotspots___parse_commit_header
+    src__nxdo__metrics__hotspots___parse_commit_log --> src__nxdo__metrics__hotspots___numstat_churn
+    src__nxdo__metrics__hotspots___parse_commit_log --> src__nxdo__metrics__hotspots___add_commit_churn
     src__nxdo__metrics__hotspots___file_hotspot --> src__nxdo__metrics__hotspots___get_file_commits_with_info
     src__nxdo__metrics__hotspots___file_hotspot --> src__nxdo__metrics__hotspots___get_bug_fix_commits
     src__nxdo__metrics__hotspots___file_hotspot --> src__nxdo__metrics__hotspots___author_summary
+    src__nxdo__metrics__hotspots___file_hotspot --> src__nxdo__metrics__hotspots___build_hotspot_metrics
+    src__nxdo__metrics__hotspots___file_hotspot --> src__nxdo__metrics__hotspots___has_hotspot_risk
     src__nxdo__metrics__hotspots__identify_bug_hotspots --> src__nxdo__metrics__hotspots___resolve_target_files
     src__nxdo__metrics__hotspots__identify_bug_hotspots --> src__nxdo__metrics__hotspots___file_hotspot
     src__nxdo__metrics__hotspots__calculate_bus_factor --> src__nxdo__metrics__hotspots___resolve_target_files
     src__nxdo__metrics__hotspots__calculate_bus_factor --> src__nxdo__metrics__hotspots___get_file_authors
     src__nxdo__metrics__hotspots__get_critical_bus_factor_files --> src__nxdo__metrics__hotspots__calculate_bus_factor
     src__nxdo__metrics__hotspots__get_critical_bus_factor_files --> src__nxdo__metrics__hotspots___get_file_authors
+    src__nxdo__metrics__coupling___get_commits_with_files --> src__nxdo__metrics__coupling___parse_commit_files
     src__nxdo__metrics__coupling__collect_coupling_matrix --> src__nxdo__metrics__coupling___get_commits_with_files
     src__nxdo__metrics__coupling__collect_coupling_matrix --> src__nxdo__metrics__coupling___score_file_pairs
     src__nxdo__metrics__coupling__collect_coupling_matrix --> src__nxdo__metrics__coupling___filtered_commit_files
+    src__nxdo__metrics__coupling__get_coupling_clusters --> src__nxdo__metrics__coupling___collect_component
+    src__nxdo__project_analyzer___parse_pyproject --> src__nxdo__project_analyzer___parse_pyproject_tomllib
+    src__nxdo__project_analyzer___record_file_language --> src__nxdo__project_analyzer___should_ignore_entry
+    src__nxdo__project_analyzer___walk_stack --> src__nxdo__project_analyzer___record_file_language
+    src__nxdo__project_analyzer___walk_stack --> src__nxdo__project_analyzer___should_ignore_entry
+    src__nxdo__project_analyzer___detect_stack --> src__nxdo__project_analyzer___detect_manifest_stack
+    src__nxdo__project_analyzer___detect_stack --> src__nxdo__project_analyzer___walk_stack
+    src__nxdo__project_analyzer___visible_children --> src__nxdo__project_analyzer___should_ignore_entry
+    src__nxdo__project_analyzer___entry_lines --> src__nxdo__project_analyzer___format_tree_node
+    src__nxdo__project_analyzer___entry_lines --> src__nxdo__project_analyzer___visible_children
+    src__nxdo__project_analyzer___collect_tree_lines --> src__nxdo__project_analyzer___visible_children
+    src__nxdo__project_analyzer___collect_tree_lines --> src__nxdo__project_analyzer___entry_lines
+    src__nxdo__project_analyzer___build_tree --> src__nxdo__project_analyzer___collect_tree_lines
+    src__nxdo__project_analyzer___extract_pyproject_metadata --> src__nxdo__project_analyzer___parse_pyproject
+    src__nxdo__project_analyzer___extract_package_json_metadata --> src__nxdo__project_analyzer___parse_package_json
+    src__nxdo__project_analyzer___extract_cargo_metadata --> src__nxdo__project_analyzer___parse_cargo
+    src__nxdo__project_analyzer___find_readme_description --> src__nxdo__project_analyzer___readme_summary
+    src__nxdo__project_analyzer___resolve_name_and_description --> src__nxdo__project_analyzer___extract_manifest_metadata
+    src__nxdo__project_analyzer___resolve_name_and_description --> src__nxdo__project_analyzer___find_readme_description
+    src__nxdo__project_analyzer___collect_file_contents --> src__nxdo__project_analyzer___read_file_content
+    src__nxdo__project_analyzer___collect_file_contents --> src__nxdo__project_analyzer___should_ignore_entry
+    src__nxdo__project_analyzer__analyze_project --> src__nxdo__project_analyzer___resolve_name_and_description
+    src__nxdo__project_analyzer__analyze_project --> src__nxdo__project_analyzer___detect_stack
+    src__nxdo__project_analyzer__analyze_project --> src__nxdo__project_analyzer___collect_file_contents
+    src__nxdo__project_analyzer__analyze_project --> src__nxdo__project_analyzer___build_tree
+    scripts__check_import_layers___resolve_relative_import --> scripts__check_import_layers___resolve_relative_anchor
+    scripts__check_import_layers__resolve_import --> scripts__check_import_layers___resolve_absolute_import
+    scripts__check_import_layers__resolve_import --> scripts__check_import_layers___resolve_relative_import
+    scripts__check_import_layers___check_import --> scripts__check_import_layers___format_violation
+    scripts__check_import_layers___check_import_from --> scripts__check_import_layers__resolve_import
+    scripts__check_import_layers___check_import_from --> scripts__check_import_layers___format_violation
+    scripts__check_import_layers___check_node --> scripts__check_import_layers___check_import
+    scripts__check_import_layers___check_node --> scripts__check_import_layers___check_import_from
     scripts__check_import_layers__check_file --> scripts__check_import_layers__module_name
-    scripts__check_import_layers__check_file --> scripts__check_import_layers__resolve_import
+    scripts__check_import_layers__check_file --> scripts__check_import_layers___check_node
     scripts__check_import_layers__main --> examples__check_examples__print
     scripts__check_import_layers__main --> scripts__check_import_layers__module_name
     scripts__check_import_layers__main --> scripts__check_import_layers__check_file

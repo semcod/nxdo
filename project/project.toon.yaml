@@ -1,52 +1,45 @@
-# nxdo | 150 func | 18f | 5784L | python | 2026-09-19
-# generated in 0.02s
+# nxdo | 212 func | 19f | 7735L | python | 2026-12-11
+# generated in 0.00s
 
 HEALTH:
-  CC̄=3.4  critical=7 (limit:10)  dup=0  cycles=0
+  CC̄=2.9  critical=2 (limit:10)  dup=0  cycles=1
 
-ALERTS[11]:
-  !!  high_fan_out     cmd_metrics = 15 (limit:10)
-  !!  high_fan_out     cmd_auto = 15 (limit:10)
-  !   high_fan_out     cmd_tickets = 14 (limit:10)
-  !   high_fan_out     main = 13 (limit:10)
-  !   high_fan_out     cmd_print_context = 11 (limit:10)
-  !   high_fan_out     get_coupling_clusters = 11 (limit:10)
-  !   high_fan_out     check_file = 11 (limit:10)
+ALERTS[4]:
+  !   high_fan_out     cmd_metrics = 10 (limit:10)
+  !   high_fan_out     main = 10 (limit:10)
   !   high_fan_out     generate_next_tasks = 10 (limit:10)
   !   high_fan_out     _create_task_from_dict = 10 (limit:10)
-  !   high_fan_out     _get_file_commits_with_info = 10 (limit:10)
 
-MODULES[37] (top by size):
-  M[goal.yaml] 528L C:0 F:0 CC↑0 D:0 (yaml)
+MODULES[53] (top by size):
+  M[goal.yaml] 535L C:0 F:0 CC↑0 D:0 (yaml)
+  M[CHANGELOG.md] 483L C:0 F:0 CC↑0 D:0 (md)
   M[examples/nxdo-self-prompt.txt] 482L C:0 F:0 CC↑0 D:0 (txt)
   M[examples/nxdo-self-context.txt] 468L C:0 F:0 CC↑0 D:0 (txt)
-  M[src/nxdo/cli.py] 390L C:1 F:16 CC↑11 D:0 (python)
+  M[src/nxdo/cli.py] 463L C:1 F:27 CC↑6 D:0 (python)
+  M[README.md] 376L C:0 F:0 CC↑0 D:0 (md)
   M[src/nxdo/metrics/complexity.py] 366L C:4 F:18 CC↑6 D:1 (python)
   M[src/nxdo/providers/openai_compat.py] 342L C:3 F:18 CC↑12 D:1 (python)
-  M[src/nxdo/project_analyzer.py] 288L C:1 F:19 CC↑5 D:2 (python)
-  M[src/nxdo/ticket_generator.py] 287L C:0 F:13 CC↑8 D:1 (python)
-  M[src/nxdo/koru_context.py] 282L C:3 F:6 CC↑7 D:2 (python)
-  M[src/nxdo/metrics/hotspots.py] 264L C:2 F:10 CC↑14 D:1 (python)
-  M[src/nxdo/git_reader.py] 257L C:2 F:19 CC↑7 D:2 (python)
-  M[src/nxdo/metrics/coupling.py] 199L C:1 F:5 CC↑13 D:1 (python)
-  M[examples/nxdo-self-plan.txt] 171L C:0 F:0 CC↑0 D:0 (txt)
-  M[koru.yaml] 148L C:0 F:0 CC↑0 D:0 (yaml)
-  M[scripts/check_import_layers.py] 142L C:0 F:4 CC↑13 D:0 (python)
-  LANGS: python:21/yaml:7/txt:6/shell:2/toml:1
+  M[src/nxdo/ticket_generator.py] 334L C:0 F:23 CC↑5 D:1 (python)
+  M[src/nxdo/metrics/hotspots.py] 323L C:4 F:17 CC↑8 D:1 (python)
+  M[src/nxdo/koru_context.py] 314L C:3 F:12 CC↑5 D:2 (python)
+  M[src/nxdo/project_analyzer.py] 287L C:1 F:26 CC↑6 D:2 (python)
+  M[src/nxdo/git_reader.py] 260L C:2 F:19 CC↑7 D:2 (python)
+  M[src/nxdo/autoupdate.py] 210L C:0 F:10 CC↑5 D:1 (python)
+  M[src/nxdo/metrics/coupling.py] 205L C:1 F:7 CC↑10 D:1 (python)
+  LANGS: python:22/md:14/txt:6/yaml:6/shell:3/json:1/toml:1
 
-HOTSPOTS[10]:
-  ★ cmd_metrics fan=15  // Display code metrics: complexity, coupling, hotspots.
-  ★ cmd_auto fan=15  // Auto-generate and sync tickets for the most important work.
+HOTSPOTS[4]:
+  ★ cmd_metrics fan=10  // Display code metrics: complexity, coupling, hotspots.
+  ★ main fan=10  // Compatibility shim — maps legacy argparse argv to Typer sub-commands.
+  ★ generate_next_tasks fan=10  // Analyze *repo_path* and return a TaskPlan with the next 10 tasks.
 
-This command automa
-  ★ cmd_tickets fan=14  // Generate tickets from a plan using planfile integration.
-  ★ main fan=13  // Compatibility shim — maps legacy argparse argv to Typer sub-commands.
-  ★ cmd_print_context fan=11  // Print the assembled project and git context (no LLM call).
+Args:
+    rep
+  ★ _create_task_from_dict fan=10  // Create a Task object from a dictionary item.
 
-REFACTOR[3]:
-  [1] H/H Split god module goal.yaml (528L, 0 classes)
-  [2] M/M Reduce cmd_metrics fan-out (currently 15)
-  [3] M/M Reduce cmd_auto fan-out (currently 15)
+REFACTOR[2]:
+  [1] H/H Split god module goal.yaml (535L, 0 classes)
+  [2] M/L Break circular dependency: src.nxdo.project_analyzer._entry_lines
 
 EVOLUTION:
-  2026-09-19 CC̄=3.4 crit=7 5784L // Automated analysis
+  2026-12-11 CC̄=2.9 crit=2 7735L // Automated analysis

@@ -1,77 +1,66 @@
-# nxdo | 37f 5784L | yaml:7,txt:6,toml:1,shell:2,python:21 | 2026-09-19
+# nxdo | 53f 7735L | md:14,yaml:6,shell:3,txt:6,json:1,python:22,toml:1 | 2026-12-11
 # generated in 0.01s
-# stats: 150 func | 0 cls | 37 mod | CC̄=3.4 | critical:0 | cycles:0
-# alerts[5]: fan-out cmd_auto=15; fan-out cmd_metrics=15; fan-out cmd_tickets=14; fan-out main=13; fan-out check_file=11
-# hotspots[5]: cmd_metrics fan=15; cmd_auto fan=15; cmd_tickets fan=14; main fan=13; cmd_print_context fan=11
-# evolution: CC̄ 3.4→3.4 (flat 0.0)
+# producer: code2llm | artifact: map.toon.yaml | schema: 1
+# stats: 212 func | 0 cls | 53 mod | CC̄=2.9 | critical:0 | cycles:0
+# alerts[4]: fan-out _create_task_from_dict=10; fan-out cmd_metrics=10; fan-out generate_next_tasks=10; fan-out main=10
+# hotspots[5]: cmd_metrics fan=10; main fan=10; generate_next_tasks fan=10; _create_task_from_dict fan=10; cmd_plan fan=9
+# evolution: CC̄ 3.4→2.9 (improved -0.5)
 # Keys: M=modules, D=details, i=imports, e=exports, c=classes, f=functions, m=methods
-M[37]:
+M[53]:
+  AGENTS.md,20
+  CHANGELOG.md,483
+  CLAUDE.md,22
+  CONTRIBUTING.md,95
+  GEMINI.md,22
+  README.md,376
+  TODO.md,29
+  docs/README.md,20
+  docs/architecture.md,61
+  docs/dependencies.md,31
+  docs/how-it-works.md,186
+  docs/planfile-integration.md,42
+  examples/README.md,47
   examples/check-examples.sh,70
   examples/nxdo-self-context.txt,468
   examples/nxdo-self-metrics.txt,48
+  examples/nxdo-self-plan.json,148
   examples/nxdo-self-plan.txt,171
   examples/nxdo-self-prompt.txt,482
-  goal.yaml,528
-  koru.yaml,148
+  goal.yaml,535
   local.dev.txt,12
-  src/nxdo/metrics/complexity.py,366
-  src/nxdo/text_builder.py,18
   project.sh,48
-  pyproject.toml,100
+  pyproject.toml,104
   regix.yaml,93
-  scripts/check_import_layers.py,142
+  scripts/check_import_layers.py,180
   src/nxdo/__init__.py,31
   src/nxdo/__main__.py,5
-  src/nxdo/cli.py,390
+  src/nxdo/autoupdate.py,210
+  src/nxdo/cli.py,463
   src/nxdo/config.py,46
-  src/nxdo/git_reader.py,257
-  src/nxdo/koru_context.py,282
+  src/nxdo/git_reader.py,260
+  src/nxdo/koru_context.py,314
   src/nxdo/llm_client.py,88
   src/nxdo/metrics/__init__.py,16
-  src/nxdo/metrics/coupling.py,199
-  src/nxdo/metrics/hotspots.py,264
+  src/nxdo/metrics/complexity.py,366
+  src/nxdo/metrics/coupling.py,205
+  src/nxdo/metrics/hotspots.py,323
   src/nxdo/models.py,91
-  src/nxdo/output.py,71
-  src/nxdo/planner.py,58
-  src/nxdo/project_analyzer.py,288
+  src/nxdo/output.py,76
+  src/nxdo/planner.py,65
+  src/nxdo/project_analyzer.py,287
   src/nxdo/providers/__init__.py,6
   src/nxdo/providers/base.py,24
   src/nxdo/providers/openai_compat.py,342
-  src/nxdo/ticket_generator.py,287
+  src/nxdo/text_builder.py,18
+  src/nxdo/ticket_generator.py,334
   strategy.yaml,142
   testql-scenarios/generated-cli-tests.testql.toon.yaml,20
   testql-scenarios/generated-from-pytests.testql.toon.yaml,10
+  todo.md,26
+  tree.sh,1
   tree.txt,73
   wup.yaml,100
 D:
-  src/nxdo/metrics/hotspots.py:
-    e: HotspotMetrics,FileHistoryQuery,_get_file_commits_with_info,_get_bug_fix_commits,_resolve_target_files,_author_summary,_file_hotspot,_hotspot_risk_score,identify_bug_hotspots,_get_file_authors,calculate_bus_factor,get_critical_bus_factor_files
-    HotspotMetrics:  # Bug hotspot metrics for a file...
-    FileHistoryQuery:  # Repository, file and time window for one git-history lookup...
-    _get_file_commits_with_info(query)
-    _get_bug_fix_commits(query)
-    _resolve_target_files(repo_path;files)
-    _author_summary(file_commits)
-    _file_hotspot(query)
-    _hotspot_risk_score(h)
-    identify_bug_hotspots(repo_path;files;top_n;since)
-    _get_file_authors(repo_path;file_path)
-    calculate_bus_factor(repo_path;files;critical_threshold)
-    get_critical_bus_factor_files(repo_path;bus_factors)
-  src/nxdo/metrics/coupling.py:
-    e: CouplingMetrics,_get_commits_with_files,_filtered_commit_files,_score_file_pairs,collect_coupling_matrix,get_coupling_clusters
-    CouplingMetrics:  # Metrics for file pair coupling...
-    _get_commits_with_files(repo_path;max_commits)
-    _filtered_commit_files(commit_files;file_filter)
-    _score_file_pairs(file_commits;file_pair_commits;min_coupling)
-    collect_coupling_matrix(repo_path;max_commits;min_coupling;file_filter)
-    get_coupling_clusters(coupling_metrics;min_coupling)
-  scripts/check_import_layers.py:
-    e: module_name,resolve_import,check_file,main
-    module_name(path)
-    resolve_import(node;source_module;is_package_init)
-    check_file(path)
-    main()
   src/nxdo/providers/openai_compat.py:
     e: LLMAPIError,OpenAICompatProvider,ResponseInputs,_extract_error_detail,_http_status_hint,_extract_content,_strip_markdown_fences,_parse_json_response,_create_task_from_dict,_parse_tasks_from_data,_parse_response
     LLMAPIError(ValueError): __init__(1)  # An LLM API failure with structured, actionable detail.
@@ -87,40 +76,39 @@ Subc...
     _create_task_from_dict(item;task_index)
     _parse_tasks_from_data(plan_json)
     _parse_response(inputs)
-  src/nxdo/cli.py:
-    e: PromptInputs,_generate_plan,_render_prompt_text,cmd_plan,cmd_print_context,cmd_print_prompt,cmd_validate,_sync_todos_if_requested,_sync_planfile_if_requested,_export_yaml_if_requested,_get_priority_emoji,_display_tickets,cmd_tickets,cmd_metrics,cmd_auto,app_entry,main
-    PromptInputs:  # Repository, extra context and history depth needed to assemb...
-    _generate_plan()
-    _render_prompt_text(inputs)
-    cmd_plan(repo;extra_context;model;base_url;as_json;max_commits)
-    cmd_print_context(repo;max_commits;raw)
-    cmd_print_prompt(repo;extra_context;max_commits)
-    cmd_validate(plan_file)
-    _sync_todos_if_requested(plan;repo;sync_todo)
-    _sync_planfile_if_requested(plan;repo;sync_planfile)
-    _export_yaml_if_requested(plan;repo;export_yaml;output_path)
-    _get_priority_emoji(priority)
-    _display_tickets(tickets)
-    cmd_tickets(repo;extra_context;model;base_url;max_commits;sync_todo;sync_planfile;export_yaml;output_path;koru_aware)
-    cmd_metrics(repo;top;min_coupling)
-    cmd_auto(repo;extra_context;dry_run)
-    app_entry()
-    main(argv)
-  src/nxdo/ticket_generator.py:
-    e: task_plan_to_tickets,_map_priority,sync_to_todo_md,_resolve_todo_path,_todo_task_lines,_build_todo_section,_sync_todo_section,_remove_generated_todo_sections,_remove_managed_todo_blocks,_remove_legacy_generated_todo_sections,_ensure_planfile_installed,sync_to_planfile,export_to_planfile_yaml
-    task_plan_to_tickets(task_plan)
-    _map_priority(priority)
-    sync_to_todo_md(task_plan;project_path)
-    _resolve_todo_path(project_path)
-    _todo_task_lines(task)
-    _build_todo_section(task_plan)
-    _sync_todo_section(todo_path;lines)
-    _remove_generated_todo_sections(content)
-    _remove_managed_todo_blocks(lines)
-    _remove_legacy_generated_todo_sections(lines)
-    _ensure_planfile_installed()
-    sync_to_planfile(task_plan;project_path)
-    export_to_planfile_yaml(task_plan;output_path)
+  src/nxdo/metrics/coupling.py:
+    e: CouplingMetrics,_parse_commit_files,_get_commits_with_files,_filtered_commit_files,_score_file_pairs,collect_coupling_matrix,_collect_component,get_coupling_clusters
+    CouplingMetrics:  # Metrics for file pair coupling...
+    _parse_commit_files(log_output)
+    _get_commits_with_files(repo_path;max_commits)
+    _filtered_commit_files(commit_files;file_filter)
+    _score_file_pairs(file_commits;file_pair_commits;min_coupling)
+    collect_coupling_matrix(repo_path;max_commits;min_coupling;file_filter)
+    _collect_component(start_node;graph;visited)
+    get_coupling_clusters(coupling_metrics;min_coupling)
+  src/nxdo/metrics/hotspots.py:
+    e: HotspotMetrics,FileHistoryQuery,FileHistory,AuthorSummary,_fetch_file_commit_log,_get_file_commits_with_info,_parse_commit_header,_numstat_churn,_add_commit_churn,_parse_commit_log,_get_bug_fix_commits,_resolve_target_files,_author_summary,_has_hotspot_risk,_build_hotspot_metrics,_file_hotspot,_hotspot_risk_score,identify_bug_hotspots,_get_file_authors,calculate_bus_factor,get_critical_bus_factor_files
+    HotspotMetrics:  # Bug hotspot metrics for a file...
+    FileHistoryQuery:  # Repository, file and time window for one git-history lookup...
+    FileHistory(NamedTuple):  # Commits and churn parsed from one file's git log...
+    AuthorSummary(NamedTuple):  # Author statistics for one file's commits...
+    _fetch_file_commit_log(query)
+    _get_file_commits_with_info(query)
+    _parse_commit_header(line)
+    _numstat_churn(line)
+    _add_commit_churn(commits;extra)
+    _parse_commit_log(stdout)
+    _get_bug_fix_commits(query)
+    _resolve_target_files(repo_path;files)
+    _author_summary(file_commits)
+    _has_hotspot_risk(bug_fixes;churn;author_count)
+    _build_hotspot_metrics(query;history;bug_fixes;authors)
+    _file_hotspot(query)
+    _hotspot_risk_score(h)
+    identify_bug_hotspots(repo_path;files;top_n;since)
+    _get_file_authors(repo_path;file_path)
+    calculate_bus_factor(repo_path;files;critical_threshold)
+    get_critical_bus_factor_files(repo_path;bus_factors)
   src/nxdo/git_reader.py:
     e: CommitInfo,GitContext,_run,_is_git_repo,_run_git_command,_get_git_commits,_count_file_frequencies,_format_file_summary,_get_file_frequency,_get_git_todos,_create_empty_context,read_git_context,_parse_commit_metadata,_create_commit_info,_finalize_commit,_parse_commits,_filter_git_paths,_should_ignore_git_path,_should_include_todo_line
     CommitInfo: __str__(0)
@@ -142,23 +130,42 @@ Subc...
     _filter_git_paths(paths)
     _should_ignore_git_path(path)
     _should_include_todo_line(line)
-  src/nxdo/koru_context.py:
-    e: KoruOperation,KoruProjectState,KoruContext,_load_operations,_load_project_state,_format_operations_for_llm,_format_project_state_for_llm,build_koru_context,get_koru_system_prompt_extension
-    KoruOperation:  # A single koru operation available for task planning...
-    KoruProjectState:  # Current project state as seen by koru...
-    KoruContext:  # Full koru context for enriching the nxdo LLM prompt...
-    _load_operations()
-    _load_project_state(project_path)
-    _format_operations_for_llm(operations)
-    _format_project_state_for_llm(state)
-    build_koru_context(project_path;include_project_state)
-    get_koru_system_prompt_extension()
   src/nxdo/models.py:
     e: Priority,TaskType,Task,TaskPlan
     Priority(str,Enum):
     TaskType(str,Enum):
     Task(BaseModel): __str__(0),to_dict(0)
     TaskPlan(BaseModel): __str__(0),to_dict(0)
+  src/nxdo/cli.py:
+    e: PromptInputs,_generate_plan,_collect_context_texts,_render_prompt_text,cmd_plan,_display_context,cmd_print_context,cmd_print_prompt,cmd_validate,_sync_todos_if_requested,_sync_planfile_if_requested,_export_yaml_if_requested,_get_priority_emoji,_display_tickets,_emit_generated_tickets,cmd_tickets,_print_complexity_report,_print_coupling_report,_print_hotspot_report,_print_bus_factor_report,cmd_metrics,_print_auto_health_report,_generate_and_sync_auto_tickets,cmd_auto,app_entry,_parse_legacy_args,_print_legacy_prompt,main
+    PromptInputs:  # Repository, extra context and history depth needed to assemb...
+    _generate_plan()
+    _collect_context_texts(repo;max_commits)
+    _render_prompt_text(inputs)
+    cmd_plan(repo;extra_context;model;base_url;as_json;max_commits)
+    _display_context(project_text;git_text;raw)
+    cmd_print_context(repo;max_commits;raw)
+    cmd_print_prompt(repo;extra_context;max_commits)
+    cmd_validate(plan_file)
+    _sync_todos_if_requested(plan;repo;sync_todo)
+    _sync_planfile_if_requested(plan;repo;sync_planfile)
+    _export_yaml_if_requested(plan;repo;export_yaml;output_path)
+    _get_priority_emoji(priority)
+    _display_tickets(tickets)
+    _emit_generated_tickets(plan;tickets;repo;sync_todo;sync_planfile;export_yaml;output_path)
+    cmd_tickets(repo;extra_context;model;base_url;max_commits;sync_todo;sync_planfile;export_yaml;output_path;koru_aware)
+    _print_complexity_report(repo_path;top)
+    _print_coupling_report(repo_path;top;min_coupling)
+    _print_hotspot_report(repo_path;top)
+    _print_bus_factor_report(repo_path;top)
+    cmd_metrics(repo;top;min_coupling)
+    _print_auto_health_report(repo_path)
+    _generate_and_sync_auto_tickets(repo_path;extra_context)
+    cmd_auto(repo;extra_context;dry_run)
+    app_entry()
+    _parse_legacy_args(argv)
+    _print_legacy_prompt(args;repo_path)
+    main(argv)
   src/nxdo/metrics/complexity.py:
     e: LineCounts,ImportBreakdown,TypeCoverage,FileMetrics,_classify_line,_count_lines,_calculate_cyclomatic_complexity,_iter_imported_modules,_classify_import,_analyze_imports,_has_annotated_args,_function_has_annotations,_analyze_types,_read_text_or_empty,_build_module_to_file,_iter_matched_imports,_calculate_fan_in,_find_source_files,_build_file_metrics,collect_file_metrics,get_high_complexity_files,get_poorly_typed_files
     LineCounts(NamedTuple):  # Line tallies for a single source file...
@@ -183,61 +190,135 @@ Subc...
     collect_file_metrics(project_path;file_filter)
     get_high_complexity_files(metrics;cc_threshold;fan_out_threshold)
     get_poorly_typed_files(metrics;coverage_threshold)
-  src/nxdo/planner.py:
-    e: generate_next_tasks
-    generate_next_tasks(repo_path;extra_context;provider;settings;koru_aware)
   src/nxdo/project_analyzer.py:
-    e: ProjectSnapshot,_read_file_safely,_truncate_file_content,_collect_file_contents,_resolve_name_and_description,analyze_project,_check_pattern_match,_detect_stack,_parse_pyproject_tomllib,_parse_pyproject_regex,_parse_pyproject,_parse_package_json,_parse_cargo,_readme_summary,_should_ignore_entry,_get_tree_symbol,_visible_children,_push_tree_children,_build_tree
-    ProjectSnapshot: to_text(0)
-    _read_file_safely(path)
-    _truncate_file_content(text)
-    _collect_file_contents(root)
-    _resolve_name_and_description(root;file_contents;default_name)
-    analyze_project(root)
-    _check_pattern_match(root;pattern)
-    _detect_stack(root)
-    _parse_pyproject_tomllib(text;fallback)
-    _parse_pyproject_regex(text;fallback)
-    _parse_pyproject(text;fallback)
-    _parse_package_json(path;fallback)
-    _parse_cargo(text;fallback)
+    e: ProjectSnapshot,_parse_pyproject_tomllib,_parse_pyproject,_parse_package_json,_parse_cargo,_readme_summary,_detect_manifest_stack,_record_file_language,_walk_stack,_detect_stack,_should_ignore_entry,_visible_children,_format_tree_node,_entry_lines,_collect_tree_lines,_build_tree,_extract_pyproject_metadata,_extract_package_json_metadata,_extract_cargo_metadata,_extract_manifest_metadata,_find_readme_description,_resolve_name_and_description,_read_file_content,_collect_file_contents,analyze_project
+    ProjectSnapshot: _format_file_sections(0),to_text(0)
+    _parse_pyproject_tomllib(text;fallback_name)
+    _parse_pyproject(text;fallback_name)
+    _parse_package_json(pkg_file;fallback_name)
+    _parse_cargo(text;fallback_name)
     _readme_summary(text)
+    _detect_manifest_stack(root)
+    _record_file_language(filename;stack)
+    _walk_stack(root;stack)
+    _detect_stack(root)
     _should_ignore_entry(name)
-    _get_tree_symbol(is_last;connector)
-    _visible_children(directory)
-    _push_tree_children(stack;directory;node_depth;node_prefix)
-    _build_tree(root;max_depth;depth;prefix)
+    _visible_children(path)
+    _format_tree_node(entry;prefix)
+    _entry_lines(entry;max_depth;depth;prefix)
+    _collect_tree_lines(root;max_depth)
+    _build_tree(root;max_depth)
+    _extract_pyproject_metadata(root;fallback_name)
+    _extract_package_json_metadata(root;fallback_name)
+    _extract_cargo_metadata(root;fallback_name)
+    _extract_manifest_metadata(root;fallback_name)
+    _find_readme_description(root)
+    _resolve_name_and_description(root;fallback_name)
+    _read_file_content(entry)
+    _collect_file_contents(root)
+    analyze_project(root)
+  scripts/check_import_layers.py:
+    e: ModuleContext,module_name,_resolve_relative_anchor,_resolve_relative_import,_resolve_absolute_import,resolve_import,_format_violation,_check_import,_check_import_from,_check_node,check_file,main
+    ModuleContext:
+    module_name(path)
+    _resolve_relative_anchor(ctx;level)
+    _resolve_relative_import(node;ctx)
+    _resolve_absolute_import(node)
+    resolve_import(node;ctx)
+    _format_violation(path;node;kind;source_module;target)
+    _check_import(node;ctx)
+    _check_import_from(node;ctx)
+    _check_node(node;ctx)
+    check_file(path)
+    main()
+  src/nxdo/autoupdate.py:
+    e: _get_cache_dir,_is_newer,_spawn_detached_check,_spawn_background_upgrade,_read_cached_check,_handle_available_update,_is_disabled,_get_current_version,_check_and_notify,check_for_updates
+    _get_cache_dir(pkg_name)
+    _is_newer(latest;current)
+    _spawn_detached_check(pkg_name;current_version;cache_file)
+    _spawn_background_upgrade(pkg_name)
+    _read_cached_check(cache_file;ttl_seconds)
+    _handle_available_update(pkg_name;current_version;cached_latest)
+    _is_disabled()
+    _get_current_version(pkg_name)
+    _check_and_notify(pkg_name;current_version;cache_file;ttl_seconds)
+    check_for_updates(pkg_name;ttl_seconds)
+  src/nxdo/koru_context.py:
+    e: KoruOperation,KoruProjectState,KoruContext,_load_operations,_load_doctor_status,_load_open_tickets,_load_project_state,_group_operations_by_domain,_format_operation_entry,_format_operations_for_llm,_format_ticket_line,_format_ticket_lines,_format_project_state_for_llm,build_koru_context,get_koru_system_prompt_extension
+    KoruOperation:  # A single koru operation available for task planning...
+    KoruProjectState:  # Current project state as seen by koru...
+    KoruContext:  # Full koru context for enriching the nxdo LLM prompt...
+    _load_operations()
+    _load_doctor_status(project_path;state)
+    _load_open_tickets(project_path;state)
+    _load_project_state(project_path)
+    _group_operations_by_domain(operations)
+    _format_operation_entry(op)
+    _format_operations_for_llm(operations)
+    _format_ticket_line(ticket)
+    _format_ticket_lines(tickets)
+    _format_project_state_for_llm(state)
+    build_koru_context(project_path;include_project_state)
+    get_koru_system_prompt_extension()
+  src/nxdo/ticket_generator.py:
+    e: task_plan_to_tickets,_map_priority,sync_to_todo_md,_resolve_todo_path,_todo_task_lines,_build_todo_section,_sync_todo_section,_remove_generated_todo_sections,_remove_managed_todo_blocks,_is_legacy_nxdo_heading,_is_next_section_heading,_consume_legacy_line,_remove_legacy_generated_todo_sections,_ensure_planfile_installed,_import_planfile_components,_build_planfile_ticket,_store_task_tickets,_sync_planfile_markdown,_prepare_planfile_components,_report_planfile_sync,_apply_planfile_sync,sync_to_planfile,export_to_planfile_yaml
+    task_plan_to_tickets(task_plan)
+    _map_priority(priority)
+    sync_to_todo_md(task_plan;project_path)
+    _resolve_todo_path(project_path)
+    _todo_task_lines(task)
+    _build_todo_section(task_plan)
+    _sync_todo_section(todo_path;lines)
+    _remove_generated_todo_sections(content)
+    _remove_managed_todo_blocks(lines)
+    _is_legacy_nxdo_heading(line)
+    _is_next_section_heading(line)
+    _consume_legacy_line(line;skipping)
+    _remove_legacy_generated_todo_sections(lines)
+    _ensure_planfile_installed()
+    _import_planfile_components()
+    _build_planfile_ticket(task;ticket_cls;status_cls)
+    _store_task_tickets(store;tasks;ticket_cls;status_cls)
+    _sync_planfile_markdown(sync_integration;project_path)
+    _prepare_planfile_components()
+    _report_planfile_sync(store;created)
+    _apply_planfile_sync(components;task_plan;project_path)
+    sync_to_planfile(task_plan;project_path)
+    export_to_planfile_yaml(task_plan;output_path)
   src/nxdo/config.py:
     e: NxdoSettings,get_settings
     NxdoSettings(BaseSettings):  # Runtime configuration loaded from environment variables...
     get_settings()
   src/nxdo/output.py:
-    e: _resolve_console,render_plan,render_plan_json,render_context
+    e: _resolve_console,_add_task_columns,render_plan,render_plan_json,render_context
     _resolve_console(console)
+    _add_task_columns(table)
     render_plan(plan;console)
     render_plan_json(plan;console)
     render_context(project_text;git_text;console)
+  src/nxdo/planner.py:
+    e: generate_next_tasks,_koru_schema_text
+    generate_next_tasks(repo_path;extra_context;provider;settings;koru_aware)
+    _koru_schema_text(repo_path;koru_aware)
   src/nxdo/llm_client.py:
     e: OpenAICompatibleLLMClient,build_user_prompt,parse_task_plan_response
     OpenAICompatibleLLMClient: __init__(4),generate_task_plan(4)  # Minimal client for OpenRouter or another OpenAI-compatible e...
     build_user_prompt(project_snapshot_text;git_context_text;extra_context;koru_schema)
     parse_task_plan_response(raw;project_name;model)
-  src/nxdo/text_builder.py:
-    e: LineBuilder
-    LineBuilder: __init__(0),line(0),text(0)  # Single owner of the line-list mutation used to assemble text...
   src/nxdo/providers/base.py:
     e: PlanRequest,LLMProvider
     PlanRequest:  # User prompt plus project identity forwarded together to the ...
     LLMProvider(ABC): generate_plan(1)  # Interface every LLM backend must implement...
+  src/nxdo/text_builder.py:
+    e: LineBuilder
+    LineBuilder: __init__(0),line(0),text(0)  # Single owner of the line-list mutation used to assemble text...
+  CONTRIBUTING.md:
+  docs/dependencies.md:
+  docs/how-it-works.md:
+  docs/planfile-integration.md:
+  docs/architecture.md:
+  docs/README.md:
   goal.yaml:
-  regix.yaml:
-  local.dev.txt:
-  koru.yaml:
-  wup.yaml:
-  pyproject.toml:
-  tree.txt:
-  project.sh:
-  strategy.yaml:
   examples/check-examples.sh:
     e: fail,pass,require_file,print
     fail()
@@ -245,12 +326,29 @@ Subc...
     require_file()
     print()
   examples/nxdo-self-prompt.txt:
-  examples/nxdo-self-plan.txt:
+  examples/nxdo-self-plan.json:
   examples/nxdo-self-context.txt:
+  examples/nxdo-self-plan.txt:
+  examples/README.md:
   examples/nxdo-self-metrics.txt:
+  regix.yaml:
   src/nxdo/__init__.py:
-  src/nxdo/__main__.py:
   src/nxdo/providers/__init__.py:
+  src/nxdo/__main__.py:
   src/nxdo/metrics/__init__.py:
+  local.dev.txt:
+  todo.md:
+  wup.yaml:
   testql-scenarios/generated-from-pytests.testql.toon.yaml:
   testql-scenarios/generated-cli-tests.testql.toon.yaml:
+  pyproject.toml:
+  tree.sh:
+  tree.txt:
+  TODO.md:
+  CHANGELOG.md:
+  project.sh:
+  strategy.yaml:
+  README.md:
+  GEMINI.md:
+  AGENTS.md:
+  CLAUDE.md:

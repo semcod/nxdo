@@ -6,8 +6,10 @@ flowchart TD
 
     subgraph Core
         src__nxdo__cli___generate_plan["_generate_plan"]
+        src__nxdo__cli___collect_context_texts["_collect_context_texts"]
         src__nxdo__cli___render_prompt_text["_render_prompt_text"]
         src__nxdo__cli__cmd_plan["cmd_plan"]
+        src__nxdo__cli___display_context["_display_context"]
         src__nxdo__cli__cmd_print_context["cmd_print_context"]
         src__nxdo__cli__cmd_print_prompt["cmd_print_prompt"]
         src__nxdo__cli__cmd_validate["cmd_validate"]
@@ -15,16 +17,14 @@ flowchart TD
         src__nxdo__cli___sync_planfile_if_requested["_sync_planfile_if_requested"]
         src__nxdo__cli___get_priority_emoji["_get_priority_emoji"]
         src__nxdo__cli___display_tickets["_display_tickets"]
+        src__nxdo__cli___emit_generated_tickets["_emit_generated_tickets"]
         src__nxdo__cli__cmd_tickets["cmd_tickets"]
-        src__nxdo__cli__cmd_metrics["cmd_metrics"]
-        src__nxdo__cli__cmd_auto["cmd_auto"]
-        src__nxdo__cli__app_entry["app_entry"]
-        src__nxdo__cli__main["main"]
-        ...["+33 more"]
+        src__nxdo__cli___print_complexity_report["_print_complexity_report"]
+        ...["+48 more"]
     end
 
     subgraph Exporters
         src__nxdo__cli___export_yaml_if_requested["_export_yaml_if_requested"]
     end
 
-    class src__nxdo__cli___generate_plan,src__nxdo__cli___render_prompt_text,src__nxdo__cli__cmd_plan,src__nxdo__cli__cmd_print_context,src__nxdo__cli__cmd_print_prompt,src__nxdo__cli__cmd_validate,src__nxdo__cli___sync_todos_if_requested,src__nxdo__cli___sync_planfile_if_requested,src__nxdo__cli___export_yaml_if_requested,src__nxdo__cli___get_priority_emoji entry
+    class src__nxdo__cli___generate_plan,src__nxdo__cli___collect_context_texts,src__nxdo__cli___render_prompt_text,src__nxdo__cli__cmd_plan,src__nxdo__cli___display_context,src__nxdo__cli__cmd_print_context,src__nxdo__cli__cmd_print_prompt,src__nxdo__cli__cmd_validate,src__nxdo__cli___sync_todos_if_requested,src__nxdo__cli___sync_planfile_if_requested entry
