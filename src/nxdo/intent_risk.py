@@ -13,7 +13,7 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Any
 
 from .git_reader import GitContext
@@ -55,11 +55,9 @@ def _parse_utc(raw: str) -> datetime | None:
         text = text[:-1] + "+00:00"
     try:
         dt = datetime.fromisoformat(text)
-    except ValueError:
+        return dt.astimezone(timezone.utc) if dt.tzinfo is not None else None
+    except (ValueError, OverflowError):
         return None
-    if dt.tzinfo is None:
-        return None
-    return dt.astimezone(timezone.utc)
 
 
 def _normalize_digest(raw: str) -> str | None:
@@ -69,10 +67,21 @@ def _normalize_digest(raw: str) -> str | None:
     return text if _SHA256_DIGEST_RE.fullmatch(text) else None
 
 
+def _text(value: object) -> str:
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _provider_name(value: object) -> str:
+    name = _text(value).lower()
+    if not re.fullmatch(r"[a-z0-9._-]{1,32}", name) or _SECRET_REDACT_RE.search(name):
+        return "unknown"
+    return name
+
+
 def _sanitize_token(text: str, max_len: int = 80) -> str:
     cleaned = _SECRET_REDACT_RE.sub("[REDACTED_SECRET]", text)
     cleaned = _HOST_PATH_REDACT_RE.sub("[REDACTED_PATH]", cleaned)
-    return cleaned.strip()[:max_len]
+    return re.sub(r"[^a-zA-Z0-9_./:#@+-]", "_", cleaned.strip()[:max_len])
 
 
 def _canonical_sha256(payload: Any) -> str:
@@ -98,9 +107,11 @@ class BacklogItemMetadata:
     dedupe_key: str
     ticket_ref: str
     backlog_state: str
-    has_path_evidence: bool = True
-    has_outcome_evidence: bool = True
+    has_path_evidence: bool = False
+    has_outcome_evidence: bool = False
     required_providers: tuple[str, ...] = ()
+    # Optional upstream satisfaction rule. None means a required result is unknown.
+    satisfied: bool | None = False
 
 
 @dataclass(frozen=True)
@@ -175,6 +186,7 @@ class IntentRiskReport:
             f"backlog ready={ready} unknown={unknown} hold={held} "
             f"preserved={len(self.preserved_items)} suppressed={len(self.suppressed_duplicates)}"
         )
+        lines.append("Consider only READY items. Skip HOLD, UNKNOWN and preserved items.")
         for rec in self.recommendations:
             reason_str = ",".join(rec.reasons) if rec.reasons else "ok"
             lines.append(f"- {_sanitize_token(rec.ticket_ref, 48)} [{rec.status}] {reason_str}")
@@ -184,7 +196,7 @@ class IntentRiskReport:
         if len(text) > max_chars:
             suffix = f"\n...[truncated digest={self.report_digest}]"
             keep = max(0, max_chars - len(suffix))
-            text = text[:keep] + suffix
+            text = (text[:keep] + suffix)[: max(0, max_chars)]
         return text
 
 
@@ -195,10 +207,19 @@ def _evaluate_providers(
     statuses: dict[str, str] = {}
     digests: dict[str, str] = {}
     findings: list[str] = []
+    claims: dict[str, VerifiedProviderReading] = {}
     for reading in readings:
-        name = reading.provider.strip().lower()
+        name = _provider_name(reading.provider)
         if name not in SUPPORTED_EVIDENCE_PROVIDERS:
             findings.append(f"unsupported_provider:{_sanitize_token(name, 32)}")
+            continue
+        previous = claims.setdefault(name, reading)
+        # Exact replay is harmless. No input order can resolve disagreeing evidence.
+        if previous != reading or type(previous.ttl_seconds) is not type(reading.ttl_seconds):
+            statuses[name] = "CONFLICT"
+    for name, reading in claims.items():
+        if name in statuses:
+            findings.append(f"conflicting_provider_evidence:{name}")
             continue
         norm_digest = _normalize_digest(reading.digest)
         if norm_digest is None:
@@ -209,15 +230,16 @@ def _evaluate_providers(
         if (
             obs_dt is None
             or now_dt is None
+            or type(reading.ttl_seconds) is not int
             or reading.ttl_seconds < 0
             or obs_dt > now_dt
-            or now_dt > obs_dt + timedelta(seconds=reading.ttl_seconds)
+            or (now_dt - obs_dt).total_seconds() > reading.ttl_seconds
         ):
             statuses[name] = "STALE"
             digests[name] = norm_digest
             findings.append(f"stale_provider_evidence:{name}")
             continue
-        if reading.status.strip().upper() not in VERIFIED_PROVIDER_STATUSES:
+        if _text(reading.status).upper() not in VERIFIED_PROVIDER_STATUSES:
             statuses[name] = "UNVERIFIED"
             digests[name] = norm_digest
             findings.append(f"unverified_provider_evidence:{name}")
@@ -236,23 +258,36 @@ def _evaluate_backlog(
     recommendations: list[RecommendationPreview] = []
     preserved: list[str] = []
     suppressed: list[str] = []
-    seen_keys: set[str] = set(request.prior_dedupe_keys)
-
+    blocked_keys = {_text(key) for key in request.prior_dedupe_keys}
+    groups: dict[str, list[BacklogItemMetadata]] = {}
+    key_by_ticket: dict[str, str] = {}
+    # Inspect the full snapshot before deciding on an OPEN copy. A second key
+    # for the same ticket cannot create a second candidate or bypass a prior key.
     for item in request.backlog_items:
-        key = item.dedupe_key.strip()
-        ref = _sanitize_token(item.ticket_ref, 48)
-        state = item.backlog_state.strip().upper()
-
+        key = _text(item.dedupe_key)
+        ticket = _text(item.ticket_ref)
+        state = _text(item.backlog_state).upper()
+        if ticket:
+            previous = key_by_ticket.setdefault(ticket, key)
+            if previous != key:
+                blocked_keys.update((previous, key))
         if state in PROTECTED_BACKLOG_STATES:
-            preserved.append(f"{ref}:{state}")
+            preserved.append(f"{_sanitize_token(ticket, 48)}:{state}")
+            blocked_keys.add(key)
             continue
-
-        if not key or key in seen_keys:
-            suppressed.append(key or ref)
+        if not key or not ticket:
+            blocked_keys.add(key)
+            suppressed.append(key or _sanitize_token(ticket, 48))
             continue
-        seen_keys.add(key)
+        groups.setdefault(key, []).append(item)
 
-        if state not in ELIGIBLE_BACKLOG_STATES:
+    for key, copies in groups.items():
+        if key in blocked_keys:
+            suppressed.extend([key] * len(copies))
+            continue
+        suppressed.extend([key] * (len(copies) - 1))
+        ref = _sanitize_token(min(_text(row.ticket_ref) for row in copies), 48)
+        if any(_text(row.backlog_state).upper() not in ELIGIBLE_BACKLOG_STATES for row in copies):
             recommendations.append(
                 RecommendationPreview(
                     dedupe_key=key,
@@ -266,16 +301,26 @@ def _evaluate_backlog(
 
         reasons: list[str] = []
         status = "READY"
-        if not item.has_path_evidence:
+        if not all(row.has_path_evidence is True for row in copies):
             reasons.append("missing_path_evidence")
             status = "UNKNOWN"
-        if not item.has_outcome_evidence:
+        if not all(row.has_outcome_evidence is True for row in copies):
             reasons.append("missing_outcome_evidence")
             status = "UNKNOWN"
+        if any(type(row.satisfied) is not bool for row in copies):
+            reasons.append("unknown_satisfaction")
+            status = "UNKNOWN"
+        if any(row.satisfied is True for row in copies):
+            reasons.append("already_satisfied")
+            status = "HOLD"
 
         bound_digests: dict[str, str] = {}
-        for req_prov in item.required_providers:
-            pname = req_prov.strip().lower()
+        required = {
+            _provider_name(name)
+            for row in copies
+            for name in (row.required_providers if isinstance(row.required_providers, (tuple, list)) else ("unknown",))
+        }
+        for pname in sorted(required):
             pstat = provider_statuses.get(pname)
             if pstat is None:
                 reasons.append(f"missing_provider_evidence:{pname}")
@@ -284,13 +329,16 @@ def _evaluate_backlog(
             elif pstat == "STALE":
                 reasons.append(f"stale_provider_evidence:{pname}")
                 status = "HOLD"
-            elif pstat in {"INVALID_DIGEST", "UNVERIFIED"}:
+            elif pstat == "CONFLICT":
+                reasons.append(f"conflicting_provider_evidence:{pname}")
+                status = "HOLD"
+            elif pstat != "VERIFIED":
                 reasons.append(f"unverified_provider_evidence:{pname}")
                 status = "HOLD"
             else:
                 bound_digests[pname] = provider_digests[pname]
 
-        if report_held and status == "READY":
+        if report_held:
             reasons.append("report_hold")
             status = "HOLD"
 
@@ -315,12 +363,15 @@ def build_intent_risk_preview(
     now_dt = _parse_utc(request.now_utc)
     if now_dt is None:
         findings.append("invalid_now_utc")
-    if not request.intent_version.strip():
+    if not _text(request.intent_version):
         findings.append("missing_intent_version")
-    if not request.ticket_id.strip():
+    if not _text(request.ticket_id):
         findings.append("missing_ticket_id")
-    if request.window_days < 1:
+    valid_window = type(request.window_days) is int and request.window_days >= 1
+    if not valid_window:
         findings.append("invalid_window_days")
+    if not request.backlog_items:
+        findings.append("missing_backlog")
 
     # Validate explicit object IDs and commit hashes (rejects malformed IDs including 41 hex chars).
     invalid_oid_found = False
@@ -331,22 +382,17 @@ def build_intent_risk_preview(
     visible = 0
     excluded_future = 0
     excluded_window = 0
-    cutoff = (
-        now_dt - timedelta(days=request.window_days)
-        if now_dt is not None and request.window_days >= 1
-        else None
-    )
 
     for commit in git_context.recent_commits:
         if not validate_object_id(commit.hash):
             invalid_oid_found = True
             continue
         commit_dt = _parse_utc(commit.date)
-        if commit_dt is None or now_dt is None or cutoff is None:
+        if commit_dt is None or now_dt is None or not valid_window:
             continue
         if commit_dt > now_dt:
             excluded_future += 1
-        elif commit_dt < cutoff:
+        elif (now_dt - commit_dt).total_seconds() > request.window_days * 86400:
             excluded_window += 1
         else:
             visible += 1
@@ -354,13 +400,12 @@ def build_intent_risk_preview(
     if invalid_oid_found:
         findings.append("invalid_object_id")
 
-    provider_statuses, provider_digests, provider_findings = _evaluate_providers(
-        request.provider_readings, now_dt
-    )
+    provider_statuses, provider_digests, provider_findings = _evaluate_providers(request.provider_readings, now_dt)
     findings.extend(provider_findings)
 
     report_held = any(
-        f in {
+        f
+        in {
             "invalid_object_id",
             "invalid_now_utc",
             "missing_intent_version",
@@ -378,15 +423,17 @@ def build_intent_risk_preview(
         report_status = "HOLD"
     elif any(r.status == "HOLD" for r in recommendations):
         report_status = "HOLD"
-    elif any(r.status == "UNKNOWN" for r in recommendations):
+    elif not request.backlog_items or any(r.status == "UNKNOWN" for r in recommendations):
         report_status = "UNKNOWN"
+    elif not recommendations:
+        report_status = "HOLD"
     else:
         report_status = "READY"
 
     digest_payload = {
         "schema": INTENT_RISK_REPORT_SCHEMA,
-        "intent_version": request.intent_version.strip(),
-        "ticket_id": request.ticket_id.strip(),
+        "intent_version": _text(request.intent_version),
+        "ticket_id": _text(request.ticket_id),
         "report_status": report_status,
         "findings": sorted(set(findings)),
         "visible_commit_count": visible,
@@ -411,8 +458,8 @@ def build_intent_risk_preview(
 
     return IntentRiskReport(
         schema=INTENT_RISK_REPORT_SCHEMA,
-        intent_version=request.intent_version.strip(),
-        ticket_id=request.ticket_id.strip(),
+        intent_version=_text(request.intent_version),
+        ticket_id=_text(request.ticket_id),
         report_status=report_status,
         findings=tuple(sorted(set(findings))),
         visible_commit_count=visible,
