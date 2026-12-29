@@ -18,7 +18,7 @@ from typing import Any
 
 from .git_reader import GitContext
 
-INTENT_RISK_REPORT_SCHEMA = "nxdo.intent-regression-risk-preview/v0.1"
+INTENT_RISK_REPORT_SCHEMA = "nxdo.intent-regression-risk-preview/v0.2"
 SUPPORTED_EVIDENCE_PROVIDERS = frozenset({"apifit", "bottlenecks", "diagit", "urg"})
 PROTECTED_BACKLOG_STATES = frozenset({"ACTIVE", "DONE", "HOLD"})
 ELIGIBLE_BACKLOG_STATES = frozenset({"OPEN"})
@@ -33,6 +33,11 @@ _SECRET_REDACT_RE = re.compile(
     r"Authorization:\s*Bearer\s+[A-Za-z0-9._-]{20,})",
     re.IGNORECASE,
 )
+# Network remotes only: a local path or file URL does not name a shared repository.
+_REMOTE_PATH_RE = re.compile(
+    r"^(?:(?:https?|ssh|git)://[^/\s]+/|(?:[A-Za-z0-9._-]+@)?[A-Za-z0-9.-]{2,}:(?!/))(?P<path>[^\s?#]+)$"
+)
+_REPOSITORY_RE = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9_.-]{1,100}$")
 _HOST_PATH_REDACT_RE = re.compile(r"(?:/home/[^\s\"',;]+|[A-Za-z]:\\Users\\[^\s\"',;]+)")
 
 
@@ -58,6 +63,22 @@ def _parse_utc(raw: str) -> datetime | None:
         return dt.astimezone(timezone.utc) if dt.tzinfo is not None else None
     except (ValueError, OverflowError):
         return None
+
+
+def _observation_time(moment: datetime | None) -> str:
+    """Return whole-second UTC text; dropping the fraction can only make a report look older."""
+    return "" if moment is None else moment.replace(microsecond=0, tzinfo=None).isoformat() + "Z"
+
+
+def _repository_from_remote(remote_url: object) -> str:
+    """Return ``owner/name`` from a network Git remote, or ``""``. Never returns host or credentials."""
+    match = _REMOTE_PATH_RE.fullmatch(_text(remote_url))
+    if match is None:
+        return ""
+    path = match["path"].rstrip("/").removesuffix(".git")
+    if not _REPOSITORY_RE.fullmatch(path) or path.rsplit("/", 1)[1] in {".", ".."}:
+        return ""
+    return "" if _SECRET_REDACT_RE.search(path) else path
 
 
 def _normalize_digest(raw: str) -> str | None:
@@ -146,6 +167,9 @@ class IntentRiskReport:
     schema: str
     intent_version: str
     ticket_id: str
+    # Both come from the evaluated request and Git context and are covered by report_digest.
+    observed_at: str
+    repository: str
     report_status: str
     findings: tuple[str, ...]
     visible_commit_count: int
@@ -167,6 +191,7 @@ class IntentRiskReport:
             f"schema={self.schema}",
             f"authority={self.authority} mutates_tickets=false mutates_owners=false",
             f"intent_version={_sanitize_token(self.intent_version, 32)} ticket_id={_sanitize_token(self.ticket_id, 48)}",
+            f"repository={self.repository or 'unknown'} observed_at={self.observed_at or 'unknown'}",
             f"status={self.report_status} digest={self.report_digest}",
             (
                 f"coverage visible={self.visible_commit_count} "
@@ -363,6 +388,10 @@ def build_intent_risk_preview(
     now_dt = _parse_utc(request.now_utc)
     if now_dt is None:
         findings.append("invalid_now_utc")
+    observed_at = _observation_time(now_dt)
+    repository = _repository_from_remote(git_context.remote_url)
+    if not repository:
+        findings.append("unknown_repository")
     if not _text(request.intent_version):
         findings.append("missing_intent_version")
     if not _text(request.ticket_id):
@@ -411,6 +440,7 @@ def build_intent_risk_preview(
             "missing_intent_version",
             "missing_ticket_id",
             "invalid_window_days",
+            "unknown_repository",
         }
         for f in findings
     )
@@ -434,6 +464,8 @@ def build_intent_risk_preview(
         "schema": INTENT_RISK_REPORT_SCHEMA,
         "intent_version": _text(request.intent_version),
         "ticket_id": _text(request.ticket_id),
+        "observed_at": observed_at,
+        "repository": repository,
         "report_status": report_status,
         "findings": sorted(set(findings)),
         "visible_commit_count": visible,
@@ -460,6 +492,8 @@ def build_intent_risk_preview(
         schema=INTENT_RISK_REPORT_SCHEMA,
         intent_version=_text(request.intent_version),
         ticket_id=_text(request.ticket_id),
+        observed_at=observed_at,
+        repository=repository,
         report_status=report_status,
         findings=tuple(sorted(set(findings))),
         visible_commit_count=visible,

@@ -430,3 +430,59 @@ def test_reviewed_evidence_before_native_prompt(age: int | None, reviewed: int |
     assert report.report_digest in captured[0].user_prompt
     assert ("REVIEW [READY]" in captured[0].user_prompt) == (expected == "READY")
     assert "FREE [READY]" in captured[0].user_prompt
+
+
+def test_report_digest_binds_observation_time_and_repository() -> None:
+    req = _request(_item("item", "urg"))
+    ctx = _native_git_context()
+    report = build_intent_risk_preview(ctx, req)
+    assert (report.schema, report.report_status) == ("nxdo.intent-regression-risk-preview/v0.2", "READY")
+    assert (report.observed_at, report.repository) == (NOW, "semcod/nxdo")
+    assert f"repository=semcod/nxdo observed_at={NOW}" in report.bounded_prompt_block()
+
+    offset = build_intent_risk_preview(ctx, replace(req, now_utc="2026-12-29T22:00:00.900000+01:00"))
+    assert (offset.observed_at, offset.report_digest) == (NOW, report.report_digest)
+
+    later = build_intent_risk_preview(ctx, replace(req, now_utc="2026-12-29T21:00:01Z"))
+    other = build_intent_risk_preview(replace(ctx, remote_url="git@github.com:semcod/other.git"), req)
+    assert later.report_status == other.report_status == "READY"
+    assert len({report.report_digest, later.report_digest, other.report_digest}) == 3
+
+
+@pytest.mark.parametrize(
+    ("remote", "expected"),
+    [
+        ("https://github.com/semcod/nxdo", "semcod/nxdo"),
+        ("https://user:" + "placeholder@github.com/semcod/nxdo.git/", "semcod/nxdo"),
+        ("git@github.com:semcod/nxdo.git", "semcod/nxdo"),
+        ("github.com:semcod/nxdo.git", "semcod/nxdo"),
+        ("ssh://git@github.com:22/semcod/nxdo.git", "semcod/nxdo"),
+        ("no remote", ""),
+        ("", ""),
+        ("/srv/git/semcod/nxdo.git", ""),
+        ("../semcod/nxdo", ""),
+        ("file:///srv/nxdo.git", ""),
+        ("C:/semcod/nxdo", ""),
+        ("https://github.com/semcod", ""),
+        ("https://github.com/group/semcod/nxdo.git", ""),
+        ("https://github.com/semcod/..", ""),
+        ("https://github.com/semcod/nxdo?x=1", ""),
+        ("https://github.com/semcod/nx\ndo", ""),
+        ("https://github.com/semcod/ghp_" + "a" * 24, ""),
+    ],
+)
+def test_repository_comes_only_from_a_network_remote(remote: str, expected: str) -> None:
+    ctx = replace(_native_git_context(), remote_url=remote)
+    report = build_intent_risk_preview(ctx, _request(_item("item", "urg")))
+    assert report.repository == expected
+    assert ("unknown_repository" in report.findings) == (expected == "")
+    assert report.report_status == ("READY" if expected else "HOLD")
+    assert "placeholder" not in report.bounded_prompt_block() + repr(report)
+
+
+def test_unusable_time_is_not_replaced_with_a_guess() -> None:
+    report = build_intent_risk_preview(
+        _native_git_context(), replace(_request(_item("item", "urg")), now_utc="2026-12-29T21:00:00")
+    )
+    assert (report.observed_at, report.report_status) == ("", "HOLD")
+    assert "observed_at=unknown" in report.bounded_prompt_block()
