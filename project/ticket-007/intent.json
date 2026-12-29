@@ -1,0 +1,139 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-007",
+  "summary": "Adopt wellmanifest new-project v0.20.187 governance and error catalog for issue 190",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    ".aider.conf.yml",
+    ".cache",
+    ".cursor/rules/new-project-standard.mdc",
+    ".gitattributes",
+    ".githooks/**",
+    ".github/copilot-instructions.md",
+    ".github/workflows/new-project-branch-hygiene.yml",
+    ".github/workflows/new-project-governance.yml",
+    ".gitignore",
+    ".governance/**",
+    ".subactor/**",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "TODO.md",
+    "errors/**",
+    "project.bat",
+    "project/**",
+    "pyproject.toml",
+    "scripts/install-agent-hosts.sh",
+    "scripts/runtime.sh",
+    "wellmanifest_governance.py",
+    "worktree-guard.yaml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md",
+    "src/**"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1315d1bd1d3dbcb11efd3a308d101f654429125f",
+    "targetBranch": "main",
+    "outcome": "Adopt immutable wellmanifest/new-project v0.20.187 governance and consumer error catalog for semcod/nxdo (prerequisite for #190).",
+    "nonGoals": [
+      "Do not implement #190 (src/nxdo/intent_risk.py) in this governance adoption PR.",
+      "Preserve all 5 local stashes untouched."
+    ],
+    "complexity": "L",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 15,
+      "maxAffectedComponents": 5,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "standardAdoption": {
+      "sourceRepository": "wellmanifest/new-project",
+      "fromRevision": null,
+      "toRevision": "e7895913f0be893087defc5517ccdee5f36a7b0f"
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Use delivery.standardAdoption to bind the immutable v0.20.187 governance adoption and pyproject.toml packaging hooks atomically.",
+      "components": [
+        {
+          "name": "governance-packaging",
+          "paths": [
+            "pyproject.toml",
+            "project.bat",
+            ".cache",
+            ".gitattributes",
+            ".gitignore"
+          ]
+        },
+        {
+          "name": "governance-config",
+          "paths": [
+            ".governance/manifest.json",
+            ".governance/required-checks.json",
+            ".governance/standard-packs.json",
+            ".governance/ticket-allocation.json"
+          ]
+        },
+        {
+          "name": "agent-host-instructions",
+          "paths": [
+            "AGENTS.md",
+            "CLAUDE.md",
+            "GEMINI.md"
+          ]
+        },
+        {
+          "name": "error-catalog",
+          "paths": [
+            "errors/README.md",
+            "errors/NXDO-001.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wellman check --json"
+        ],
+        "evidence": "valid: True, errors: 0, warnings: 6"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "GOV-PASS: passed (0 errors, 1 warnings)"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "pytest -q"
+        ],
+        "evidence": "205 passed (with -p wellmanifest_governance loaded)"
+      }
+    ]
+  }
+}
