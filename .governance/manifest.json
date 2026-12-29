@@ -53,7 +53,8 @@
           "lib/**",
           "packages/**",
           "test/**",
-          "tests/**"
+          "tests/**",
+          "scripts/check_import_layers.py"
         ]
       },
       "governance": {
