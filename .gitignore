@@ -240,3 +240,19 @@ __marimo__/
 /.subactor/cache/
 /.subactor/snapshots/
 .aider*
+
+# Explicit first-bootstrap payload leaves
+!/.cursor/
+/.cursor/*
+!/.github/
+/.github/*
+!/.cursor/rules/
+/.cursor/rules/*
+!/.github/workflows/
+/.github/workflows/*
+!/.aider.conf.yml
+!/.cache
+!/.cursor/rules/new-project-standard.mdc
+!/.github/copilot-instructions.md
+!/.github/workflows/new-project-branch-hygiene.yml
+!/.github/workflows/new-project-governance.yml
