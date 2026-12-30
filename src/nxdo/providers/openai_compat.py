@@ -1,14 +1,14 @@
-"""OpenAI-compatible LLM provider using httpx and tenacity for reliability."""
+"""OpenAI-compatible LLM provider using httpx with stdlib retry/backoff for reliability."""
 
 from __future__ import annotations
 
 import json
 import os
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
 import httpx
-from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from ..config import NxdoSettings, get_settings
 from ..models import Priority, Task, TaskPlan, TaskType
@@ -131,6 +131,9 @@ def _http_status_hint(status_code: int) -> str:
     return _HTTP_STATUS_HINTS.get(status_code, "check the provider status and retry")
 
 
+_MAX_TRANSIENT_ATTEMPTS = 3
+
+
 class OpenAICompatProvider(LLMProvider):
     """Provider for OpenRouter or any OpenAI-compatible endpoint."""
 
@@ -162,19 +165,20 @@ class OpenAICompatProvider(LLMProvider):
     def _chat_endpoint(self) -> str:
         return f"{self.base_url}/chat/completions"
 
-    @retry(
-        retry=retry_if_exception_type(httpx.TransportError),
-        stop=stop_after_attempt(3),
-        wait=wait_exponential(multiplier=1, min=2, max=30),
-        reraise=True,
-    )
     def _call_api(self, user_message: str) -> str:
         if not self.api_key:
             raise LLMAPIError(
                 "Missing API key. Set OPENROUTER_API_KEY or OPENAI_API_KEY before generating a task plan."
             )
 
-        response = self._post_chat(user_message)
+        for attempt in range(1, _MAX_TRANSIENT_ATTEMPTS + 1):
+            try:
+                response = self._post_chat(user_message)
+                break
+            except httpx.TransportError:
+                if attempt >= _MAX_TRANSIENT_ATTEMPTS:
+                    raise
+                time.sleep(min(30.0, max(2.0, float(2 ** attempt))))
         if not response.is_success:
             raise self._http_error(response)
         response_json = self._parse_success_json(response)
