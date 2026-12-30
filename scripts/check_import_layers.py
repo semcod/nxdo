@@ -36,6 +36,7 @@ LAYERS: dict[str, int] = {
     # L2 collectors, renderers and provider adapters.
     f"{PACKAGE}.git_reader": 2,
     f"{PACKAGE}.intent_risk": 2,
+    f"{PACKAGE}.intent_risk_payload": 2,
     f"{PACKAGE}.project_analyzer": 2,
     f"{PACKAGE}.metrics": 2,
     f"{PACKAGE}.metrics.complexity": 2,
