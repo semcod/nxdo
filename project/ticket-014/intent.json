@@ -1,0 +1,81 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-014",
+  "summary": "Add read-only DockURI catalog manifest for NXDO intent risk operations",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-014/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "50fe28db002f97120ca0276fb86026eba10bc6ff",
+    "targetBranch": "main",
+    "outcome": "Publish read-only operations/dockuri.json registering evaluate_intent_risk_payload and validate_object_id with closed Draft 2020-12 schemas and zero execution authority.",
+    "nonGoals": [
+      "Do not modify src/nxdo/**, tests/**, or planner behavior.",
+      "Do not grant execution authority or mutate tickets/owners.",
+      "Do not alter central Planfile state or installed runtimes."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Register existing pure functions from PR #198 and intent_risk.py in operations/dockuri.json under wellmanifest.dockuri/manifest/v1 for CoTutorial discovery.",
+      "components": [
+        {
+          "name": "nxdo-dockuri-catalog",
+          "paths": [
+            "operations/dockuri.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "cotutorial repo-registry --root . --json"
+        ],
+        "evidence": "Both operations are declared pure with grants_execution_authority=false and strictly closed Draft 2020-12 schemas."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python -B -m pytest tests/ -q --cov=nxdo --cov-fail-under=95",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Smoke payloads validate against outputSchema, and full NXDO CI and governance checks pass."
+      }
+    ]
+  }
+}

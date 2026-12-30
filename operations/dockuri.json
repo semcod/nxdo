@@ -1,0 +1,156 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "semcod-nxdo",
+  "repository": "https://github.com/semcod/nxdo",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "evaluate_intent_risk_payload",
+      "name": "evaluate_intent_risk_payload",
+      "uri": "proc://semcod-nxdo/evaluate-intent-risk-payload/v1",
+      "desc": "Evaluate a pure JSON-dict payload into a fail-closed, advisory-only intent and regression risk preview without mutating tickets or owners.",
+      "effects": ["pure"],
+      "runtimeRef": "src/nxdo/intent_risk_payload.py:evaluate_intent_risk_payload",
+      "tags": ["nxdo", "intent-risk", "advisory", "preview"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["payload"],
+        "properties": {
+          "payload": {
+            "type": "object"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "intent_version",
+          "ticket_id",
+          "observed_at",
+          "repository",
+          "report_status",
+          "findings",
+          "visible_commit_count",
+          "excluded_future_commits",
+          "excluded_out_of_window_commits",
+          "provider_statuses",
+          "provider_digests",
+          "recommendations",
+          "preserved_items",
+          "suppressed_duplicates",
+          "report_digest",
+          "authority",
+          "mutates_tickets",
+          "mutates_owners"
+        ],
+        "properties": {
+          "schema": {
+            "type": "string",
+            "const": "nxdo.intent-regression-risk-preview/v0.2"
+          },
+          "intent_version": {"type": "string"},
+          "ticket_id": {"type": "string"},
+          "observed_at": {"type": "string"},
+          "repository": {"type": "string"},
+          "report_status": {
+            "type": "string",
+            "enum": ["READY", "HOLD", "UNKNOWN"]
+          },
+          "findings": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "visible_commit_count": {"type": "integer", "minimum": 0},
+          "excluded_future_commits": {"type": "integer", "minimum": 0},
+          "excluded_out_of_window_commits": {"type": "integer", "minimum": 0},
+          "provider_statuses": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          },
+          "provider_digests": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dedupe_key",
+                "ticket_ref",
+                "status",
+                "reasons",
+                "bound_provider_digests"
+              ],
+              "properties": {
+                "dedupe_key": {"type": "string"},
+                "ticket_ref": {"type": "string"},
+                "status": {
+                  "type": "string",
+                  "enum": ["READY", "HOLD", "UNKNOWN"]
+                },
+                "reasons": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "bound_provider_digests": {
+                  "type": "object",
+                  "additionalProperties": {"type": "string"}
+                }
+              }
+            }
+          },
+          "preserved_items": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "suppressed_duplicates": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "report_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "authority": {
+            "type": "string",
+            "const": "advisory_only"
+          },
+          "mutates_tickets": {
+            "type": "boolean",
+            "const": false
+          },
+          "mutates_owners": {
+            "type": "boolean",
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "id": "validate_object_id",
+      "name": "validate_object_id",
+      "uri": "proc://semcod-nxdo/validate-object-id/v1",
+      "desc": "Return true only for 7..40 hex characters or exactly 64 hex characters (rejects 41-hex and non-hex strings).",
+      "effects": ["pure"],
+      "runtimeRef": "src/nxdo/intent_risk.py:validate_object_id",
+      "tags": ["nxdo", "git", "object-id", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["object_id"],
+        "properties": {
+          "object_id": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "boolean"
+      }
+    }
+  ]
+}
