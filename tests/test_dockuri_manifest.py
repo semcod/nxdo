@@ -224,3 +224,39 @@ def test_validate_object_id_output_conformance() -> None:
         result = validate_object_id(invalid)
         assert result is False
         _assert_matches_schema(result, out_schema)
+
+
+def test_dockuri_manifest_imports_without_pydantic_settings() -> None:
+    import os
+    import subprocess
+    import sys
+
+    import nxdo
+
+    assert "Priority" in dir(nxdo)
+    if importlib.util.find_spec("pydantic") is not None:
+        assert nxdo.Priority is nxdo.models.Priority
+    try:
+        _ = nxdo.nonexistent_export_name
+    except AttributeError:
+        pass
+    else:
+        raise AssertionError("Expected AttributeError for unknown attribute")
+
+    env = {**os.environ, "PYTHONPATH": str(REPO_ROOT / "src")}
+    script = (
+        "import sys; sys.modules['pydantic_settings'] = None; "
+        "from nxdo.intent_risk import validate_object_id; "
+        "from nxdo.intent_risk_payload import evaluate_intent_risk_payload; "
+        "assert validate_object_id('a' * 7) is True; "
+        "assert evaluate_intent_risk_payload('bad')['report_status'] == 'HOLD'"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-B", "-c", script],
+        cwd=REPO_ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
