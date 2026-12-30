@@ -2,7 +2,9 @@
 
 import json
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
+
+import httpx
 
 from nxdo.providers import PlanRequest
 from nxdo.providers.openai_compat import LLMAPIError, OpenAICompatProvider, ResponseInputs, _parse_response
@@ -223,6 +225,67 @@ class OpenAICompatProviderTests(unittest.TestCase):
         with self.assertRaises(LLMAPIError) as ctx:
             provider._call_api("prompt")
         self.assertIn("Unexpected LLM response", str(ctx.exception))
+
+    @patch("nxdo.providers.openai_compat.time.sleep")
+    @patch("nxdo.providers.openai_compat.httpx.Client")
+    def test_call_api_retries_transient_transport_error_then_succeeds(
+        self, mock_client_class: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_response = MagicMock()
+        mock_response.is_success = True
+        mock_response.status_code = 200
+        mock_response.json.return_value = {
+            "choices": [{"message": {"content": _VALID_RAW}}]
+        }
+        mock_client = MagicMock()
+        mock_client.post.side_effect = [
+            httpx.ConnectError("transient-1"),
+            mock_response,
+        ]
+        mock_client_class.return_value.__enter__.return_value = mock_client
+
+        provider = OpenAICompatProvider(api_key="sk-test")
+        content = provider._call_api("prompt")
+
+        self.assertEqual(content, _VALID_RAW)
+        self.assertEqual(mock_client.post.call_count, 2)
+        self.assertEqual(mock_sleep.call_args_list, [call(2.0)])
+
+    @patch("nxdo.providers.openai_compat.time.sleep")
+    @patch("nxdo.providers.openai_compat.httpx.Client")
+    def test_call_api_exhausts_transient_retries_and_reraises(
+        self, mock_client_class: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_client = MagicMock()
+        mock_client.post.side_effect = httpx.ReadTimeout("timed out")
+        mock_client_class.return_value.__enter__.return_value = mock_client
+
+        provider = OpenAICompatProvider(api_key="sk-test")
+        with self.assertRaises(httpx.ReadTimeout):
+            provider._call_api("prompt")
+
+        self.assertEqual(mock_client.post.call_count, 3)
+        self.assertEqual(mock_sleep.call_args_list, [call(2.0), call(4.0)])
+
+    @patch("nxdo.providers.openai_compat.time.sleep")
+    @patch("nxdo.providers.openai_compat.httpx.Client")
+    def test_call_api_does_not_retry_llm_api_error(
+        self, mock_client_class: MagicMock, mock_sleep: MagicMock
+    ) -> None:
+        mock_response = MagicMock()
+        mock_response.is_success = False
+        mock_response.status_code = 500
+        mock_response.text = '{"error": "Internal error"}'
+        mock_client = MagicMock()
+        mock_client.post.return_value = mock_response
+        mock_client_class.return_value.__enter__.return_value = mock_client
+
+        provider = OpenAICompatProvider(api_key="sk-test")
+        with self.assertRaises(LLMAPIError):
+            provider._call_api("prompt")
+
+        self.assertEqual(mock_client.post.call_count, 1)
+        mock_sleep.assert_not_called()
 
     def test_create_task_from_dict_handles_string_dep(self) -> None:
         """Test _create_task_from_dict skips non-numeric string dependencies (lines 146-149)."""
